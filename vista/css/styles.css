@@ -1,0 +1,1874 @@
+/* ========================================
+   AGROVERDE - Estilos CSS Completos
+   Compatible con Bootstrap
+   ======================================== */
+
+/* ========================================
+   VARIABLES CSS GLOBALES
+   Define todas las variables reutilizables del sistema de diseño
+   ======================================== */
+   :root {
+    /* Tamaños de fuente - Escala tipográfica del sistema */
+    --font-size: 16px;          /* Tamaño base de fuente */
+    --text-xs: 0.75rem;         /* Texto extra pequeño (12px) */
+    --text-sm: 0.875rem;       /* Texto pequeño (14px) */
+    --text-base: 1rem;         /* Texto base (16px) */
+    --text-lg: 1.125rem;       /* Texto grande (18px) */
+    --text-xl: 1.25rem;        /* Texto extra grande (20px) */
+    --text-2xl: 1.5rem;        /* Texto 2x grande (24px) */
+    --text-3xl: 1.875rem;      /* Texto 3x grande (30px) */
+    --text-4xl: 2.25rem;       /* Texto 4x grande (36px) */
+    
+    /* Colores base - Colores fundamentales de la aplicación */
+    --background: #ffffff;      /* Color de fondo principal */
+    --foreground: #252525;      /* Color de texto principal */
+    --card: #ffffff;            /* Color de fondo de tarjetas */
+    --card-foreground: #252525; /* Color de texto en tarjetas */
+    
+    /* Colores primarios - Colores principales de la interfaz */
+    --primary: #030213;         /* Color primario oscuro */
+    --primary-foreground: #ffffff; /* Color de texto sobre primario */
+    
+    /* Colores de marca Agroverde - Paleta de verdes (Cliente/Admin) */
+    --green-50: #f0fdf4;        /* Verde muy claro (fondo) */
+    --green-100: #dcfce7;      /* Verde claro (fondos suaves) */
+    --green-200: #bbf7d0;      /* Verde medio claro (bordes) */
+    --green-300: #86efac;      /* Verde medio */
+    --green-400: #4ade80;      /* Verde medio oscuro */
+    --green-500: #22c55e;      /* Verde estándar */
+    --green-600: #16a34a;      /* Color principal de la marca Agroverde */
+    --green-700: #15803d;      /* Verde oscuro (hover) */
+    --green-800: #166534;      /* Verde muy oscuro */
+    --green-900: #14532d;      /* Verde extremadamente oscuro */
+    
+    /* Color principal de la marca - Variables directas */
+    --primary-green: #16a34a;   /* Verde principal (#16a34a) */
+    --primary-white: #ffffff;   /* Blanco principal */
+    
+    /* Colores esmeralda - Variación de verde para gradientes */
+    --emerald-50: #ecfdf5;
+    --emerald-100: #d1fae5;
+    --emerald-200: #a7f3d0;
+    --emerald-300: #6ee7b7;
+    --emerald-400: #34d399;
+    --emerald-500: #10b981;
+    --emerald-600: #059669;
+    --emerald-700: #047857;
+    --emerald-800: #065f46;
+    --emerald-900: #064e3b;
+    
+    /* Colores azules - Paleta para rol Vendedor */
+    --blue-50: #eff6ff;         /* Azul muy claro (fondo) */
+    --blue-100: #dbeafe;       /* Azul claro */
+    --blue-200: #bfdbfe;       /* Azul medio claro */
+    --blue-300: #93c5fd;       /* Azul medio */
+    --blue-400: #60a5fa;       /* Azul medio oscuro */
+    --blue-500: #3b82f6;       /* Azul estándar */
+    --blue-600: #2563eb;       /* Azul principal (vendedor) */
+    --blue-700: #1d4ed8;       /* Azul oscuro (hover) */
+    --blue-800: #1e40af;       /* Azul muy oscuro */
+    --blue-900: #1e3a8a;       /* Azul extremadamente oscuro */
+    
+    /* Colores grises - Escala de grises para textos y fondos */
+    --gray-50: #f9fafb;        /* Gris muy claro (fondos) */
+    --gray-100: #f3f4f6;       /* Gris claro */
+    --gray-200: #e5e7eb;       /* Gris medio claro (bordes) */
+    --gray-300: #d1d5db;       /* Gris medio */
+    --gray-400: #9ca3af;       /* Gris medio oscuro (textos secundarios) */
+    --gray-500: #6b7280;       /* Gris estándar */
+    --gray-600: #4b5563;       /* Gris oscuro */
+    --gray-700: #374151;       /* Gris muy oscuro */
+    --gray-800: #1f2937;       /* Gris extremadamente oscuro */
+    --gray-900: #111827;       /* Gris casi negro */
+    
+    /* Colores de utilidad - Colores para estados y alertas */
+    --yellow-50: #fefce8;      /* Amarillo muy claro (advertencias) */
+    --yellow-100: #fef9c3;     /* Amarillo claro */
+    --yellow-200: #fef08a;     /* Amarillo medio */
+    --yellow-600: #ca8a04;     /* Amarillo estándar */
+    --yellow-700: #a16207;     /* Amarillo oscuro */
+    --yellow-800: #854d0e;     /* Amarillo muy oscuro */
+    
+    --purple-100: #f3e8ff;     /* Púrpura claro (fondos) */
+    --purple-600: #9333ea;     /* Púrpura estándar */
+    --purple-800: #6b21a8;     /* Púrpura oscuro */
+    
+    --red-50: #fef2f2;         /* Rojo muy claro (errores) */
+    --red-100: #fee2e2;        /* Rojo claro */
+    --red-600: #dc2626;        /* Rojo estándar (errores) */
+    --red-700: #b91c1c;        /* Rojo oscuro */
+    --red-800: #991b1b;        /* Rojo muy oscuro */
+    
+    /* Colores secundarios - Colores complementarios */
+    --secondary: #f5f5f7;      /* Color secundario (fondos) */
+    --secondary-foreground: #030213; /* Texto sobre secundario */
+    --muted: #ececf0;         /* Color apagado (fondos) */
+    --muted-foreground: #717182; /* Texto apagado */
+    --accent: #e9ebef;         /* Color de acento */
+    --accent-foreground: #030213; /* Texto sobre acento */
+    
+    /* Colores destructivos - Para acciones peligrosas */
+    --destructive: #d4183d;    /* Rojo destructivo */
+    --destructive-foreground: #ffffff; /* Texto sobre destructivo */
+    
+    /* Bordes y inputs - Estilos para formularios */
+    --border: rgba(0, 0, 0, 0.1); /* Color de borde estándar */
+    --input: transparent;      /* Fondo de input */
+    --input-background: #f3f3f5; /* Fondo de campos de entrada */
+    --switch-background: #cbced4; /* Fondo de switches */
+    --ring: #b5b5b5;           /* Color del anillo de enfoque */
+    
+    /* Pesos de fuente - Grosor de las letras */
+    --font-weight-normal: 400;  /* Peso normal */
+    --font-weight-medium: 500;  /* Peso medio */
+    --font-weight-semibold: 600; /* Peso semi-negrita */
+    --font-weight-bold: 700;     /* Peso negrita */
+    
+    /* Radios de borde - Bordes redondeados */
+    --radius: 0.625rem;        /* Radio base (10px) */
+    --radius-sm: calc(var(--radius) - 4px); /* Radio pequeño (6px) */
+    --radius-md: calc(var(--radius) - 2px);  /* Radio medio (8px) */
+    --radius-lg: var(--radius);              /* Radio grande (10px) */
+    --radius-xl: calc(var(--radius) + 4px); /* Radio extra grande (14px) */
+    
+    /* Sombras - Efectos de profundidad */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* Sombra pequeña */
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); /* Sombra estándar */
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Sombra media */
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Sombra grande */
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* Sombra extra grande */
+    
+    /* Espaciado - Sistema de espaciado consistente */
+    --spacing-1: 0.25rem;      /* 4px */
+    --spacing-2: 0.5rem;       /* 8px */
+    --spacing-3: 0.75rem;     /* 12px */
+    --spacing-4: 1rem;        /* 16px */
+    --spacing-5: 1.25rem;      /* 20px */
+    --spacing-6: 1.5rem;       /* 24px */
+    --spacing-8: 2rem;         /* 32px */
+    --spacing-10: 2.5rem;      /* 40px */
+    --spacing-12: 3rem;        /* 48px */
+    --spacing-16: 4rem;        /* 64px */
+    --spacing-20: 5rem;        /* 80px */
+    --spacing-24: 6rem;        /* 96px */
+  }
+  
+  /* ========================================
+     RESET Y ESTILOS BASE
+     Estilos iniciales que se aplican a todos los elementos
+     ======================================== */
+  * {
+    margin: 0;                 /* Elimina márgenes por defecto */
+    padding: 0;                 /* Elimina padding por defecto */
+    box-sizing: border-box;      /* Incluye padding y border en el ancho */
+  }
+  
+  html {
+    font-size: var(--font-size); /* Tamaño de fuente base */
+    scroll-behavior: smooth;     /* Desplazamiento suave */
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 
+                 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 
+                 sans-serif;     /* Fuentes del sistema */
+    background-color: var(--background); /* Fondo blanco */
+    color: var(--foreground);    /* Color de texto */
+    line-height: 1.5;           /* Altura de línea */
+    -webkit-font-smoothing: antialiased; /* Suavizado de fuentes en WebKit */
+    -moz-osx-font-smoothing: grayscale;  /* Suavizado de fuentes en Firefox */
+  }
+  
+  /* ========================================
+     TIPOGRAFÍA
+     Estilos para títulos y textos
+     ======================================== */
+  h1 {
+    font-size: var(--text-2xl);  /* Tamaño de fuente 2x grande */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;           /* Altura de línea */
+    color: var(--foreground);     /* Color de texto */
+  }
+  
+  h2 {
+    font-size: var(--text-xl);    /* Tamaño de fuente extra grande */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;            /* Altura de línea */
+    color: var(--foreground);     /* Color de texto */
+  }
+  
+  h3 {
+    font-size: var(--text-lg);    /* Tamaño de fuente grande */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;             /* Altura de línea */
+    color: var(--foreground);      /* Color de texto */
+  }
+  
+  h4 {
+    font-size: var(--text-base);  /* Tamaño de fuente base */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;             /* Altura de línea */
+    color: var(--foreground);     /* Color de texto */
+  }
+  
+  p {
+    font-size: var(--text-base);  /* Tamaño de fuente base */
+    font-weight: var(--font-weight-normal); /* Peso normal */
+    line-height: 1.5;             /* Altura de línea */
+  }
+  
+  label {
+    font-size: var(--text-base);  /* Tamaño de fuente base */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;             /* Altura de línea */
+    display: block;                /* Mostrar como bloque */
+    margin-bottom: var(--spacing-2); /* Margen inferior */
+  }
+  
+  /* Tamaños de texto adicionales - Clases utilitarias para tamaños */
+  .text-xs {
+    font-size: var(--text-xs);     /* Texto extra pequeño */
+  }
+  
+  .text-sm {
+    font-size: var(--text-sm);     /* Texto pequeño */
+  }
+  
+  .text-base {
+    font-size: var(--text-base);  /* Texto base */
+  }
+  
+  .text-lg {
+    font-size: var(--text-lg);     /* Texto grande */
+  }
+  
+  .text-xl {
+    font-size: var(--text-xl);     /* Texto extra grande */
+  }
+  
+  .text-2xl {
+    font-size: var(--text-2xl);    /* Texto 2x grande */
+  }
+  
+  .text-3xl {
+    font-size: var(--text-3xl);    /* Texto 3x grande */
+  }
+  
+  .text-4xl {
+    font-size: var(--text-4xl);    /* Texto 4x grande */
+  }
+  
+  /* ========================================
+     LAYOUT Y CONTENEDORES
+     Clases para estructurar el layout de la página
+     ======================================== */
+  /* Nota: .container es usado por Bootstrap, no redefinir */
+  .agro-container {
+    width: 100%;                  /* Ancho completo */
+    max-width: 1280px;            /* Ancho máximo */
+    margin-left: auto;            /* Centrar horizontalmente */
+    margin-right: auto;            /* Centrar horizontalmente */
+    padding-left: var(--spacing-4); /* Padding izquierdo */
+    padding-right: var(--spacing-4); /* Padding derecho */
+  }
+  
+  .min-h-screen {
+    min-height: 100vh;             /* Altura mínima de pantalla completa */
+  }
+  
+  .flex {
+    display: flex;                 /* Contenedor flexbox */
+  }
+  
+  .inline-flex {
+    display: inline-flex;           /* Contenedor flexbox inline */
+  }
+  
+  .grid {
+    display: grid;                  /* Contenedor grid */
+  }
+  
+  .hidden {
+    display: none;                 /* Ocultar elemento */
+  }
+  
+  .block {
+    display: block;                 /* Mostrar como bloque */
+  }
+  
+  .inline-block {
+    display: inline-block;         /* Mostrar como bloque inline */
+  }
+  
+  /* Dirección de flex - Controla la dirección de los elementos flex */
+  .flex-row {
+    flex-direction: row;            /* Dirección horizontal */
+  }
+  
+  .flex-col {
+    flex-direction: column;         /* Dirección vertical */
+  }
+  
+  /* Alineación - Alinea elementos en flexbox */
+  .items-center {
+    align-items: center;            /* Centrar verticalmente */
+  }
+  
+  .items-start {
+    align-items: flex-start;        /* Alinear al inicio vertical */
+  }
+  
+  .items-end {
+    align-items: flex-end;          /* Alinear al final vertical */
+  }
+  
+  .justify-center {
+    justify-content: center;        /* Centrar horizontalmente */
+  }
+  
+  .justify-between {
+    justify-content: space-between; /* Espacio entre elementos */
+  }
+  
+  .justify-end {
+    justify-content: flex-end;      /* Alinear al final horizontal */
+  }
+  
+  .justify-start {
+    justify-content: flex-start;    /* Alinear al inicio horizontal */
+  }
+  
+  /* Flex wrap - Controla el ajuste de elementos */
+  .flex-wrap {
+    flex-wrap: wrap;                /* Permitir ajuste de línea */
+  }
+  
+  /* Flex grow/shrink - Controla el crecimiento de elementos */
+  .flex-1 {
+    flex: 1 1 0%;                  /* Crecer y encoger igualmente */
+  }
+  
+  /* Grid columns - Define columnas en grid */
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)); /* 1 columna */
+  }
+  
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columnas */
+  }
+  
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columnas */
+  }
+  
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 columnas */
+  }
+  
+  /* Gaps - Espaciado entre elementos en grid/flex */
+  .gap-1 {
+    gap: var(--spacing-1);          /* Espacio pequeño */
+  }
+  
+  .gap-2 {
+    gap: var(--spacing-2);          /* Espacio pequeño-medio */
+  }
+  
+  .gap-3 {
+    gap: var(--spacing-3);          /* Espacio medio */
+  }
+  
+  .gap-4 {
+    gap: var(--spacing-4);          /* Espacio medio-grande */
+  }
+  
+  .gap-5 {
+    gap: var(--spacing-5);          /* Espacio grande */
+  }
+  
+  .gap-6 {
+    gap: var(--spacing-6);          /* Espacio extra grande */
+  }
+  
+  .gap-8 {
+    gap: var(--spacing-8);          /* Espacio muy grande */
+  }
+  
+  /* ========================================
+     ESPACIADO (PADDING Y MARGIN)
+     Clases para agregar espacio interno y externo
+     ======================================== */
+  /* Padding - Espacio interno */
+  .p-1 { padding: var(--spacing-1); }      /* Padding pequeño (4px) */
+  .p-2 { padding: var(--spacing-2); }     /* Padding pequeño-medio (8px) */
+  .p-3 { padding: var(--spacing-3); }     /* Padding medio (12px) */
+  .p-4 { padding: var(--spacing-4); }      /* Padding medio-grande (16px) */
+  .p-5 { padding: var(--spacing-5); }      /* Padding grande (20px) */
+  .p-6 { padding: var(--spacing-6); }     /* Padding extra grande (24px) */
+  .p-8 { padding: var(--spacing-8); }     /* Padding muy grande (32px) */
+  .p-10 { padding: var(--spacing-10); }   /* Padding extra (40px) */
+  .p-12 { padding: var(--spacing-12); }   /* Padding máximo (48px) */
+  
+  /* Padding X (horizontal) - Padding izquierdo y derecho */
+  .px-2 { padding-left: var(--spacing-2); padding-right: var(--spacing-2); }
+  .px-3 { padding-left: var(--spacing-3); padding-right: var(--spacing-3); }
+  .px-4 { padding-left: var(--spacing-4); padding-right: var(--spacing-4); }
+  .px-6 { padding-left: var(--spacing-6); padding-right: var(--spacing-6); }
+  .px-8 { padding-left: var(--spacing-8); padding-right: var(--spacing-8); }
+  
+  /* Padding Y (vertical) - Padding superior e inferior */
+  .py-1 { padding-top: var(--spacing-1); padding-bottom: var(--spacing-1); }
+  .py-2 { padding-top: var(--spacing-2); padding-bottom: var(--spacing-2); }
+  .py-3 { padding-top: var(--spacing-3); padding-bottom: var(--spacing-3); }
+  .py-4 { padding-top: var(--spacing-4); padding-bottom: var(--spacing-4); }
+  .py-6 { padding-top: var(--spacing-6); padding-bottom: var(--spacing-6); }
+  .py-8 { padding-top: var(--spacing-8); padding-bottom: var(--spacing-8); }
+  
+  /* Margin - Espacio externo */
+  .m-0 { margin: 0; }                  /* Sin margen */
+  .m-1 { margin: var(--spacing-1); }   /* Margen pequeño */
+  .m-2 { margin: var(--spacing-2); }   /* Margen pequeño-medio */
+  .m-3 { margin: var(--spacing-3); }   /* Margen medio */
+  .m-4 { margin: var(--spacing-4); }   /* Margen medio-grande */
+  .m-6 { margin: var(--spacing-6); }   /* Margen extra grande */
+  .m-auto { margin: auto; }             /* Margen automático (centrar) */
+  
+  /* Margin X (horizontal) - Margen izquierdo y derecho */
+  .mx-auto { margin-left: auto; margin-right: auto; } /* Centrar horizontalmente */
+  .mx-2 { margin-left: var(--spacing-2); margin-right: var(--spacing-2); }
+  .mx-4 { margin-left: var(--spacing-4); margin-right: var(--spacing-4); }
+  
+  /* Margin Y (vertical) - Margen superior e inferior */
+  .my-2 { margin-top: var(--spacing-2); margin-bottom: var(--spacing-2); }
+  .my-4 { margin-top: var(--spacing-4); margin-bottom: var(--spacing-4); }
+  .my-6 { margin-top: var(--spacing-6); margin-bottom: var(--spacing-6); }
+  
+  /* Margin individuales - Márgenes específicos por lado */
+  .mt-1 { margin-top: var(--spacing-1); }      /* Margen superior pequeño */
+  .mt-2 { margin-top: var(--spacing-2); }      /* Margen superior pequeño-medio */
+  .mt-3 { margin-top: var(--spacing-3); }      /* Margen superior medio */
+  .mt-4 { margin-top: var(--spacing-4); }      /* Margen superior medio-grande */
+  .mt-6 { margin-top: var(--spacing-6); }       /* Margen superior extra grande */
+  .mt-8 { margin-top: var(--spacing-8); }      /* Margen superior muy grande */
+  .mt-12 { margin-top: var(--spacing-12); }    /* Margen superior máximo */
+  
+  .mb-1 { margin-bottom: var(--spacing-1); }   /* Margen inferior pequeño */
+  .mb-2 { margin-bottom: var(--spacing-2); }   /* Margen inferior pequeño-medio */
+  .mb-3 { margin-bottom: var(--spacing-3); }   /* Margen inferior medio */
+  .mb-4 { margin-bottom: var(--spacing-4); }   /* Margen inferior medio-grande */
+  .mb-6 { margin-bottom: var(--spacing-6); }   /* Margen inferior extra grande */
+  .mb-8 { margin-bottom: var(--spacing-8); }    /* Margen inferior muy grande */
+  
+  .ml-2 { margin-left: var(--spacing-2); }     /* Margen izquierdo pequeño-medio */
+  .ml-4 { margin-left: var(--spacing-4); }     /* Margen izquierdo medio-grande */
+  
+  .mr-2 { margin-right: var(--spacing-2); }    /* Margen derecho pequeño-medio */
+  .mr-4 { margin-right: var(--spacing-4); }    /* Margen derecho medio-grande */
+  
+  /* ========================================
+     ANCHOS Y ALTURAS
+     Clases para controlar dimensiones
+     ======================================== */
+  .w-full {
+    width: 100%;                   /* Ancho completo */
+  }
+  
+  .w-1\/2 {
+    width: 50%;                    /* Ancho mitad */
+  }
+  
+  .w-auto {
+    width: auto;                    /* Ancho automático */
+  }
+  
+  .h-full {
+    height: 100%;                  /* Altura completa */
+  }
+  
+  .h-screen {
+    height: 100vh;                 /* Altura de pantalla completa */
+  }
+  
+  .h-11 {
+    height: 2.75rem;               /* Altura 44px */
+  }
+  
+  .h-12 {
+    height: 3rem;                  /* Altura 48px */
+  }
+  
+  .h-16 {
+    height: 4rem;                  /* Altura 64px */
+  }
+  
+  .max-w-xs {
+    max-width: 20rem;               /* Ancho máximo extra pequeño (320px) */
+  }
+  
+  .max-w-sm {
+    max-width: 24rem;               /* Ancho máximo pequeño (384px) */
+  }
+  
+  .max-w-md {
+    max-width: 28rem;               /* Ancho máximo medio (448px) */
+  }
+  
+  .max-w-lg {
+    max-width: 32rem;               /* Ancho máximo grande (512px) */
+  }
+  
+  .max-w-xl {
+    max-width: 36rem;                /* Ancho máximo extra grande (576px) */
+  }
+  
+  .max-w-2xl {
+    max-width: 42rem;                /* Ancho máximo 2x grande (672px) */
+  }
+  
+  .max-w-4xl {
+    max-width: 56rem;                /* Ancho máximo 4x grande (896px) */
+  }
+  
+  /* ========================================
+     COLORES DE FONDO
+     Clases para aplicar colores de fondo
+     ======================================== */
+  .bg-white {
+    background-color: #ffffff;     /* Fondo blanco */
+  }
+  
+  .bg-transparent {
+    background-color: transparent;  /* Fondo transparente */
+  }
+  
+  /* Fondos verdes (Cliente/Admin) - Colores de marca Agroverde */
+  .bg-green-50 { background-color: var(--green-50); }   /* Fondo verde muy claro */
+  .bg-green-100 { background-color: var(--green-100); }  /* Fondo verde claro */
+  .bg-green-200 { background-color: var(--green-200); }  /* Fondo verde medio claro */
+  .bg-green-500 { background-color: var(--green-500); } /* Fondo verde estándar */
+  .bg-green-600 { background-color: var(--green-600); } /* Fondo verde principal */
+  .bg-green-700 { background-color: var(--green-700); } /* Fondo verde oscuro */
+  
+  .bg-emerald-50 { background-color: var(--emerald-50); }   /* Fondo esmeralda claro */
+  .bg-emerald-600 { background-color: var(--emerald-600); } /* Fondo esmeralda estándar */
+  
+  /* Fondos azules (Vendedor) - Colores para rol vendedor */
+  .bg-blue-50 { background-color: var(--blue-50); }   /* Fondo azul muy claro */
+  .bg-blue-100 { background-color: var(--blue-100); } /* Fondo azul claro */
+  .bg-blue-200 { background-color: var(--blue-200); } /* Fondo azul medio claro */
+  .bg-blue-500 { background-color: var(--blue-500); } /* Fondo azul estándar */
+  .bg-blue-600 { background-color: var(--blue-600); } /* Fondo azul principal */
+  .bg-blue-700 { background-color: var(--blue-700); } /* Fondo azul oscuro */
+  
+  /* Fondos grises - Colores neutros */
+  .bg-gray-50 { background-color: var(--gray-50); }   /* Fondo gris muy claro */
+  .bg-gray-100 { background-color: var(--gray-100); }   /* Fondo gris claro */
+  .bg-gray-200 { background-color: var(--gray-200); }  /* Fondo gris medio claro */
+  .bg-gray-500 { background-color: var(--gray-500); }  /* Fondo gris estándar */
+  .bg-gray-600 { background-color: var(--gray-600); }  /* Fondo gris oscuro */
+  .bg-gray-700 { background-color: var(--gray-700); }   /* Fondo gris muy oscuro */
+  .bg-gray-800 { background-color: var(--gray-800); }   /* Fondo gris extremadamente oscuro */
+  
+  /* Fondos amarillos - Para advertencias */
+  .bg-yellow-50 { background-color: var(--yellow-50); }   /* Fondo amarillo muy claro */
+  .bg-yellow-100 { background-color: var(--yellow-100); } /* Fondo amarillo claro */
+  
+  /* Fondos rojos - Para errores */
+  .bg-red-50 { background-color: var(--red-50); }   /* Fondo rojo muy claro */
+  .bg-red-100 { background-color: var(--red-100); } /* Fondo rojo claro */
+  .bg-red-600 { background-color: var(--red-600); } /* Fondo rojo estándar */
+  
+  /* Fondos púrpura - Para elementos especiales */
+  .bg-purple-100 { background-color: var(--purple-100); } /* Fondo púrpura claro */
+  
+  /* Gradientes - Fondos con degradado */
+  .bg-gradient-to-r {
+    background-image: linear-gradient(to right, var(--tw-gradient-stops)); /* Gradiente horizontal */
+  }
+  
+  .bg-gradient-to-br {
+    background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); /* Gradiente diagonal */
+  }
+  
+  .from-green-600 {
+    --tw-gradient-from: var(--green-600);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(22, 163, 74, 0));
+  }
+  
+  .to-emerald-600 {
+    --tw-gradient-to: var(--emerald-600);
+  }
+  
+  .from-green-50 {
+    --tw-gradient-from: var(--green-50);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(240, 253, 244, 0));
+  }
+  
+  .to-emerald-50 {
+    --tw-gradient-to: var(--emerald-50);
+  }
+  
+  .from-blue-600 {
+    --tw-gradient-from: var(--blue-600);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(37, 99, 235, 0));
+  }
+  
+  .to-blue-700 {
+    --tw-gradient-to: var(--blue-700);
+  }
+  
+  .from-green-900\/90 {
+    --tw-gradient-from: rgba(20, 83, 45, 0.9);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(20, 83, 45, 0));
+  }
+  
+  .to-emerald-900\/90 {
+    --tw-gradient-to: rgba(6, 78, 59, 0.9);
+  }
+  
+  /* ========================================
+     COLORES DE TEXTO
+     Clases para aplicar colores de texto
+     ======================================== */
+  .text-white {
+    color: #ffffff;                 /* Texto blanco */
+  }
+  
+  .text-black {
+    color: #000000;                 /* Texto negro */
+  }
+  
+  /* Textos verdes - Colores de marca */
+  .text-green-50 { color: var(--green-50); }   /* Texto verde muy claro */
+  .text-green-100 { color: var(--green-100); } /* Texto verde claro */
+  .text-green-600 { color: var(--green-600); } /* Texto verde principal */
+  .text-green-700 { color: var(--green-700); } /* Texto verde oscuro */
+  .text-green-800 { color: var(--green-800); } /* Texto verde muy oscuro */
+  
+  /* Textos azules - Para rol vendedor */
+  .text-blue-600 { color: var(--blue-600); }   /* Texto azul principal */
+  .text-blue-700 { color: var(--blue-700); }   /* Texto azul oscuro */
+  .text-blue-800 { color: var(--blue-800); }   /* Texto azul muy oscuro */
+  
+  /* Textos grises - Textos secundarios */
+  .text-gray-400 { color: var(--gray-400); }   /* Texto gris medio oscuro */
+  .text-gray-500 { color: var(--gray-500); }   /* Texto gris estándar */
+  .text-gray-600 { color: var(--gray-600); }   /* Texto gris oscuro */
+  .text-gray-700 { color: var(--gray-700); }   /* Texto gris muy oscuro */
+  .text-gray-800 { color: var(--gray-800); }   /* Texto gris extremadamente oscuro */
+  .text-gray-900 { color: var(--gray-900); }   /* Texto gris casi negro */
+  
+  /* Textos amarillos - Para advertencias */
+  .text-yellow-600 { color: var(--yellow-600); } /* Texto amarillo estándar */
+  .text-yellow-700 { color: var(--yellow-700); } /* Texto amarillo oscuro */
+  .text-yellow-800 { color: var(--yellow-800); } /* Texto amarillo muy oscuro */
+  
+  /* Textos rojos - Para errores */
+  .text-red-600 { color: var(--red-600); }     /* Texto rojo estándar */
+  .text-red-700 { color: var(--red-700); }     /* Texto rojo oscuro */
+  .text-red-800 { color: var(--red-800); }     /* Texto rojo muy oscuro */
+  
+  /* Textos púrpura - Para elementos especiales */
+  .text-purple-600 { color: var(--purple-600); } /* Texto púrpura estándar */
+  .text-purple-800 { color: var(--purple-800); } /* Texto púrpura oscuro */
+  
+  /* ========================================
+     BORDES
+     Clases para aplicar bordes
+     ======================================== */
+  .border {
+    border-width: 1px;             /* Grosor de borde */
+    border-style: solid;            /* Estilo sólido */
+    border-color: var(--border);    /* Color de borde */
+  }
+  
+  .border-0 {
+    border-width: 0;               /* Sin borde */
+  }
+  
+  .border-2 {
+    border-width: 2px;              /* Borde grueso */
+  }
+  
+  .border-b {
+    border-bottom-width: 1px;      /* Borde inferior */
+    border-bottom-style: solid;
+    border-bottom-color: var(--border);
+  }
+  
+  .border-t {
+    border-top-width: 1px;          /* Borde superior */
+    border-top-style: solid;
+    border-top-color: var(--border);
+  }
+  
+  /* Colores de borde - Bordes con colores específicos */
+  .border-gray-200 { border-color: var(--gray-200); }   /* Borde gris claro */
+  .border-gray-300 { border-color: var(--gray-300); }   /* Borde gris medio */
+  .border-green-100 { border-color: var(--green-100); } /* Borde verde claro */
+  .border-green-200 { border-color: var(--green-200); } /* Borde verde medio claro */
+  .border-blue-100 { border-color: var(--blue-100); }   /* Borde azul claro */
+  .border-blue-200 { border-color: var(--blue-200); }  /* Borde azul medio claro */
+  
+  /* Border radius - Bordes redondeados */
+  .rounded {
+    border-radius: var(--radius-md); /* Radio medio */
+  }
+  
+  .rounded-sm {
+    border-radius: var(--radius-sm); /* Radio pequeño */
+  }
+  
+  .rounded-md {
+    border-radius: var(--radius-md); /* Radio medio */
+  }
+  
+  .rounded-lg {
+    border-radius: var(--radius-lg); /* Radio grande */
+  }
+  
+  .rounded-xl {
+    border-radius: var(--radius-xl); /* Radio extra grande */
+  }
+  
+  .rounded-full {
+    border-radius: 9999px;          /* Radio completo (círculo) */
+  }
+  
+  /* ========================================
+     SOMBRAS
+     Clases para aplicar efectos de sombra
+     ======================================== */
+  .shadow-sm {
+    box-shadow: var(--shadow-sm);   /* Sombra pequeña */
+  }
+  
+  .shadow {
+    box-shadow: var(--shadow);       /* Sombra estándar */
+  }
+  
+  .shadow-md {
+    box-shadow: var(--shadow-md);    /* Sombra media */
+  }
+  
+  .shadow-lg {
+    box-shadow: var(--shadow-lg);     /* Sombra grande */
+  }
+  
+  .shadow-xl {
+    box-shadow: var(--shadow-xl);    /* Sombra extra grande */
+  }
+  
+  /* ========================================
+     BOTONES
+     Estilos para botones personalizados (complementan Bootstrap)
+     ======================================== */
+  /* Nota: Bootstrap ya tiene .btn, solo agregamos variantes personalizadas */
+  button:not(.btn),
+  .agro-btn {
+    display: inline-flex;            /* Mostrar como flex inline */
+    align-items: center;             /* Centrar verticalmente */
+    justify-content: center;         /* Centrar horizontalmente */
+    padding: var(--spacing-2) var(--spacing-4); /* Padding del botón */
+    border-radius: var(--radius-lg);  /* Bordes redondeados */
+    font-size: var(--text-base);     /* Tamaño de fuente */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    line-height: 1.5;                /* Altura de línea */
+    border: none;                    /* Sin borde */
+    cursor: pointer;                  /* Cursor de puntero */
+    transition: all 0.2s ease-in-out; /* Transición suave */
+    text-decoration: none;           /* Sin decoración de texto */
+  }
+  
+  /* Botones personalizados que complementan Bootstrap */
+  .btn-green {
+    background-color: var(--green-600); /* Fondo verde principal */
+    color: white;                       /* Texto blanco */
+  }
+  
+  .btn-green:hover {
+    background-color: var(--green-700); /* Fondo verde oscuro al pasar el mouse */
+    color: white;
+  }
+  
+  .btn-blue {
+    background-color: var(--blue-600);  /* Fondo azul principal */
+    color: white;                        /* Texto blanco */
+  }
+  
+  .btn-blue:hover {
+    background-color: var(--blue-700);   /* Fondo azul oscuro al pasar el mouse */
+    color: white;
+  }
+  
+  /* Botón destructivo personalizado - Para acciones peligrosas */
+  .btn-destructive {
+    background-color: var(--red-600);    /* Fondo rojo */
+    color: white;                        /* Texto blanco */
+  }
+  
+  .btn-destructive:hover {
+    background-color: var(--red-700);    /* Fondo rojo oscuro al pasar el mouse */
+    color: white;
+  }
+  
+  /* Botón outline personalizado - Botón con borde */
+  .btn-outline-green {
+    background-color: transparent;      /* Fondo transparente */
+    border: 1px solid var(--green-600); /* Borde verde */
+    color: var(--green-600);            /* Texto verde */
+  }
+  
+  .btn-outline-green:hover {
+    background-color: var(--green-50);  /* Fondo verde claro al pasar el mouse */
+  }
+  
+  /* Botón ghost personalizado - Botón sin fondo */
+  .btn-ghost {
+    background-color: transparent;      /* Fondo transparente */
+    color: var(--foreground);          /* Color de texto normal */
+  }
+  
+  .btn-ghost:hover {
+    background-color: var(--gray-100);  /* Fondo gris claro al pasar el mouse */
+  }
+  
+  /* ========================================
+     INPUTS Y FORMULARIOS
+     Estilos para campos de entrada (complementan Bootstrap)
+     ======================================== */
+  /* Nota: Bootstrap ya tiene .form-control, solo agregamos estilos complementarios */
+  input[type="text"]:not(.form-control),
+  input[type="email"]:not(.form-control),
+  input[type="password"]:not(.form-control),
+  input[type="number"]:not(.form-control),
+  input[type="tel"]:not(.form-control),
+  input[type="url"]:not(.form-control),
+  input[type="search"]:not(.form-control),
+  input[type="date"]:not(.form-control),
+  textarea:not(.form-control),
+  select:not(.form-select) {
+    width: 100%;                       /* Ancho completo */
+    padding: var(--spacing-2) var(--spacing-3); /* Padding interno */
+    font-size: var(--text-base);       /* Tamaño de fuente */
+    font-weight: var(--font-weight-normal); /* Peso normal */
+    line-height: 1.5;                  /* Altura de línea */
+    color: var(--foreground);          /* Color de texto */
+    background-color: var(--input-background); /* Fondo del input */
+    border: 1px solid var(--border);  /* Borde */
+    border-radius: var(--radius-md);   /* Bordes redondeados */
+    transition: all 0.2s ease-in-out; /* Transición suave */
+  }
+  
+  /* Mejoras para form-controls de Bootstrap - Estado de enfoque */
+  .form-control:focus {
+    border-color: var(--green-600);    /* Borde verde al enfocar */
+    box-shadow: 0 0 0 0.25rem rgba(22, 163, 74, 0.25); /* Sombra verde */
+  }
+  
+  .form-select:focus {
+    border-color: var(--green-600);    /* Borde verde al enfocar */
+    box-shadow: 0 0 0 0.25rem rgba(22, 163, 74, 0.25); /* Sombra verde */
+  }
+  
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--gray-400);            /* Color de texto placeholder */
+  }
+  
+  textarea {
+    min-height: 100px;                  /* Altura mínima */
+    resize: vertical;                   /* Permitir redimensionar verticalmente */
+  }
+  
+  .form-group {
+    margin-bottom: var(--spacing-4);    /* Margen inferior entre grupos */
+  }
+  
+  /* ========================================
+     TARJETAS (CARDS)
+     Estilos para tarjetas (complementan Bootstrap)
+     ======================================== */
+  /* Nota: Bootstrap ya tiene .card, solo agregamos estilos complementarios */
+  .agro-card {
+    background-color: white;            /* Fondo blanco */
+    border: 1px solid var(--border);    /* Borde */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+    overflow: hidden;                   /* Ocultar desbordamiento */
+  }
+  
+  /* Mejoras para cards de Bootstrap */
+  .card.agro-card-enhanced {
+    border-color: var(--border);        /* Color de borde */
+  }
+  
+  .card-header.agro-card-header {
+    border-bottom: 1px solid var(--border); /* Borde inferior en header */
+  }
+  
+  .card-footer.agro-card-footer {
+    border-top: 1px solid var(--border);    /* Borde superior en footer */
+    background-color: var(--gray-50);        /* Fondo gris claro */
+  }
+  
+  /* ========================================
+     BADGES Y ETIQUETAS
+     Clases para etiquetas y badges
+     ======================================== */
+  .badge {
+    display: inline-flex;                /* Mostrar como flex inline */
+    align-items: center;                 /* Centrar verticalmente */
+    padding: var(--spacing-1) var(--spacing-3); /* Padding del badge */
+    font-size: var(--text-sm);           /* Tamaño de fuente pequeño */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    border-radius: var(--radius-lg);     /* Bordes redondeados */
+  }
+  
+  .badge-green {
+    background-color: var(--green-100);  /* Fondo verde claro */
+    color: var(--green-800);             /* Texto verde oscuro */
+  }
+  
+  .badge-blue {
+    background-color: var(--blue-100);  /* Fondo azul claro */
+    color: var(--blue-800);              /* Texto azul oscuro */
+  }
+  
+  .badge-yellow {
+    background-color: var(--yellow-100); /* Fondo amarillo claro */
+    color: var(--yellow-800);           /* Texto amarillo oscuro */
+  }
+  
+  .badge-red {
+    background-color: var(--red-100);   /* Fondo rojo claro */
+    color: var(--red-800);              /* Texto rojo oscuro */
+  }
+  
+  .badge-purple {
+    background-color: var(--purple-100); /* Fondo púrpura claro */
+    color: var(--purple-800);           /* Texto púrpura oscuro */
+  }
+  
+  .badge-gray {
+    background-color: var(--gray-100);  /* Fondo gris claro */
+    color: var(--gray-800);              /* Texto gris oscuro */
+  }
+  
+  /* ========================================
+     ALERTAS
+     Clases para mensajes de alerta
+     ======================================== */
+  .alert {
+    padding: var(--spacing-4);           /* Padding interno */
+    border-radius: var(--radius-lg);     /* Bordes redondeados */
+    border: 1px solid;                  /* Borde */
+    margin-bottom: var(--spacing-4);    /* Margen inferior */
+  }
+  
+  .alert-success {
+    background-color: var(--green-50);   /* Fondo verde muy claro */
+    border-color: var(--green-200);      /* Borde verde claro */
+    color: var(--green-800);             /* Texto verde oscuro */
+  }
+  
+  .alert-info {
+    background-color: var(--blue-50);    /* Fondo azul muy claro */
+    border-color: var(--blue-200);       /* Borde azul claro */
+    color: var(--blue-800);              /* Texto azul oscuro */
+  }
+  
+  .alert-warning {
+    background-color: var(--yellow-50);  /* Fondo amarillo muy claro */
+    border-color: var(--yellow-200);     /* Borde amarillo claro */
+    color: var(--yellow-800);            /* Texto amarillo oscuro */
+  }
+  
+  .alert-danger,
+  .alert-destructive {
+    background-color: var(--red-50);     /* Fondo rojo muy claro */
+    border-color: var(--red-100);        /* Borde rojo claro */
+    color: var(--red-800);                /* Texto rojo oscuro */
+  }
+  
+  /* ========================================
+     TABLAS
+     Estilos para tablas (complementan Bootstrap)
+     ======================================== */
+  /* Nota: Bootstrap ya tiene .table, solo agregamos estilos complementarios */
+  table:not(.table) {
+    width: 100%;                        /* Ancho completo */
+    border-collapse: collapse;           /* Colapsar bordes */
+  }
+  
+  /* Mejoras para tablas de Bootstrap */
+  .table th {
+    font-weight: var(--font-weight-medium); /* Peso medio en encabezados */
+  }
+  
+  .table-hover tbody tr:hover {
+    background-color: var(--gray-50);    /* Fondo gris claro al pasar el mouse */
+  }
+  
+  /* ========================================
+     UTILIDADES DE POSICIONAMIENTO
+     Clases para controlar la posición de elementos
+     ======================================== */
+  .relative {
+    position: relative;                  /* Posición relativa */
+  }
+  
+  .absolute {
+    position: absolute;                  /* Posición absoluta */
+  }
+  
+  .fixed {
+    position: fixed;                     /* Posición fija */
+  }
+  
+  .sticky {
+    position: sticky;                    /* Posición pegajosa */
+  }
+  
+  .inset-0 {
+    top: 0;                              /* Posición superior 0 */
+    right: 0;                            /* Posición derecha 0 */
+    bottom: 0;                           /* Posición inferior 0 */
+    left: 0;                             /* Posición izquierda 0 */
+  }
+  
+  .top-0 {
+    top: 0;                              /* Desde arriba 0 */
+  }
+  
+  .right-0 {
+    right: 0;                            /* Desde derecha 0 */
+  }
+  
+  .bottom-0 {
+    bottom: 0;                           /* Desde abajo 0 */
+  }
+  
+  .left-0 {
+    left: 0;                             /* Desde izquierda 0 */
+  }
+  
+  .z-10 {
+    z-index: 10;                         /* Nivel de apilamiento 10 */
+  }
+  
+  .z-20 {
+    z-index: 20;                         /* Nivel de apilamiento 20 */
+  }
+  
+  .z-50 {
+    z-index: 50;                         /* Nivel de apilamiento 50 */
+  }
+  
+  /* ========================================
+     OVERFLOW
+     Clases para controlar el desbordamiento
+     ======================================== */
+  .overflow-hidden {
+    overflow: hidden;                     /* Ocultar desbordamiento */
+  }
+  
+  .overflow-auto {
+    overflow: auto;                       /* Scroll automático */
+  }
+  
+  .overflow-x-auto {
+    overflow-x: auto;                     /* Scroll horizontal automático */
+  }
+  
+  .overflow-y-auto {
+    overflow-y: auto;                     /* Scroll vertical automático */
+  }
+  
+  /* ========================================
+     OPACIDAD Y VISIBILIDAD
+     Clases para controlar la visibilidad
+     ======================================== */
+  .opacity-0 {
+    opacity: 0;                          /* Completamente transparente */
+  }
+  
+  .opacity-50 {
+    opacity: 0.5;                        /* Semi-transparente */
+  }
+  
+  .opacity-100 {
+    opacity: 1;                          /* Completamente opaco */
+  }
+  
+  .invisible {
+    visibility: hidden;                  /* Oculto pero ocupa espacio */
+  }
+  
+  .visible {
+    visibility: visible;                 /* Visible */
+  }
+  
+  /* ========================================
+     CURSOR
+     Clases para cambiar el cursor del mouse
+     ======================================== */
+  .cursor-pointer {
+    cursor: pointer;                     /* Cursor de puntero (mano) */
+  }
+  
+  .cursor-not-allowed {
+    cursor: not-allowed;                 /* Cursor de no permitido */
+  }
+  
+  /* ========================================
+     TRANSICIONES Y ANIMACIONES
+     Clases para efectos de transición
+     ======================================== */
+  .transition {
+    transition-property: all;            /* Transición en todas las propiedades */
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); /* Función de tiempo */
+    transition-duration: 150ms;          /* Duración 150ms */
+  }
+  
+  .transition-colors {
+    transition-property: color, background-color, border-color; /* Solo colores */
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  
+  .transition-opacity {
+    transition-property: opacity;         /* Solo opacidad */
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+  
+  .duration-200 {
+    transition-duration: 200ms;         /* Duración 200ms */
+  }
+  
+  .duration-300 {
+    transition-duration: 300ms;          /* Duración 300ms */
+  }
+  
+  /* ========================================
+     ESTADOS HOVER
+     Clases para efectos al pasar el mouse
+     ======================================== */
+  .hover\:underline:hover {
+    text-decoration: underline;          /* Subrayar al pasar el mouse */
+  }
+  
+  .hover\:bg-green-50:hover {
+    background-color: var(--green-50);   /* Fondo verde claro al pasar el mouse */
+  }
+  
+  .hover\:bg-green-700:hover {
+    background-color: var(--green-700);  /* Fondo verde oscuro al pasar el mouse */
+  }
+  
+  .hover\:bg-blue-700:hover {
+    background-color: var(--blue-700);   /* Fondo azul oscuro al pasar el mouse */
+  }
+  
+  .hover\:bg-gray-100:hover {
+    background-color: var(--gray-100);   /* Fondo gris claro al pasar el mouse */
+  }
+  
+  .hover\:opacity-100:hover {
+    opacity: 1;                          /* Opacidad completa al pasar el mouse */
+  }
+  
+  /* ========================================
+     ALINEACIÓN DE TEXTO
+     Clases para alinear texto
+     ======================================== */
+  .text-left {
+    text-align: left;                   /* Alinear texto a la izquierda */
+  }
+  
+  .text-center {
+    text-align: center;                 /* Centrar texto */
+  }
+  
+  .text-right {
+    text-align: right;                  /* Alinear texto a la derecha */
+  }
+  
+  /* ========================================
+     ESPACIOS Y ESPACIADO
+     Clases para espaciado entre elementos
+     ======================================== */
+  .space-y-1 > * + * {
+    margin-top: var(--spacing-1);        /* Espacio vertical pequeño entre hijos */
+  }
+  
+  .space-y-2 > * + * {
+    margin-top: var(--spacing-2);       /* Espacio vertical pequeño-medio entre hijos */
+  }
+  
+  .space-y-3 > * + * {
+    margin-top: var(--spacing-3);       /* Espacio vertical medio entre hijos */
+  }
+  
+  .space-y-4 > * + * {
+    margin-top: var(--spacing-4);       /* Espacio vertical medio-grande entre hijos */
+  }
+  
+  .space-y-5 > * + * {
+    margin-top: var(--spacing-5);       /* Espacio vertical grande entre hijos */
+  }
+  
+  .space-y-6 > * + * {
+    margin-top: var(--spacing-6);       /* Espacio vertical extra grande entre hijos */
+  }
+  
+  .space-x-2 > * + * {
+    margin-left: var(--spacing-2);       /* Espacio horizontal pequeño-medio entre hijos */
+  }
+  
+  .space-x-4 > * + * {
+    margin-left: var(--spacing-4);      /* Espacio horizontal medio-grande entre hijos */
+  }
+  
+  /* ========================================
+     COMPONENTES ESPECÍFICOS DE AGROVERDE
+     Componentes personalizados de la plataforma
+     ======================================== */
+  
+  /* Main Container - Contenedor principal compatible con Bootstrap */
+  .main-container {
+    max-width: 80rem;                   /* Ancho máximo (1280px) */
+    margin-left: auto;                   /* Centrar horizontalmente */
+    margin-right: auto;                  /* Centrar horizontalmente */
+    padding: 2rem 1rem;                  /* Padding responsive */
+    position: relative;                  /* Posición relativa */
+    z-index: 10;                        /* Nivel de apilamiento */
+  }
+  
+  @media (min-width: 640px) {
+    .main-container {
+      padding-left: 1.5rem;             /* Padding izquierdo en pantallas medianas */
+      padding-right: 1.5rem;            /* Padding derecho en pantallas medianas */
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .main-container {
+      padding-left: 2rem;                /* Padding izquierdo en pantallas grandes */
+      padding-right: 2rem;               /* Padding derecho en pantallas grandes */
+    }
+  }
+  
+  /* Navigation Menu - Menú de navegación */
+  .nav-menu {
+    display: none;                       /* Oculto por defecto en móviles */
+  }
+  
+  @media (min-width: 768px) {
+    .nav-menu {
+      display: flex;                     /* Mostrar como flex en tablets */
+      align-items: center;               /* Centrar verticalmente */
+      gap: 1.5rem;                       /* Espacio entre elementos */
+    }
+  }
+  
+  /* Chat Button - Botón de chat de soporte */
+  .chat-button {
+    position: fixed;                     /* Posición fija */
+    bottom: 1.5rem;                      /* Desde abajo 1.5rem */
+    left: 1.5rem;                        /* Desde izquierda 1.5rem */
+    background-color: #16a34a;           /* Fondo verde principal */
+    color: #ffffff;                      /* Texto blanco */
+    border-radius: 50%;                  /* Forma circular */
+    padding: 1rem;                       /* Padding */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Sombra */
+    transition: all 0.15s ease-in-out;  /* Transición suave */
+    z-index: 1050;                      /* Nivel de apilamiento alto */
+    border: none;                        /* Sin borde */
+    cursor: pointer;                     /* Cursor de puntero */
+    display: flex;                       /* Mostrar como flex */
+    align-items: center;                 /* Centrar verticalmente */
+    justify-content: center;             /* Centrar horizontalmente */
+    width: 3.5rem;                       /* Ancho 56px */
+    height: 3.5rem;                      /* Altura 56px */
+  }
+  
+  .chat-button:hover {
+    background-color: #15803d;           /* Fondo verde oscuro al pasar el mouse */
+    transform: scale(1.05);               /* Escalar ligeramente */
+  }
+  
+  /* ========================================
+     LOGO DE FONDO - Logo distintivo de Agroverde
+     Se muestra como fondo decorativo en todas las interfaces
+     Visible para todos los usuarios
+     ======================================== */
+  #watermark {
+    z-index: 0;                          /* Nivel de apilamiento bajo (fondo) */
+    pointer-events: none;                /* No interceptar eventos del mouse */
+    position: fixed;                     /* Posición fija */
+    top: 0;                              /* Desde arriba 0 */
+    left: 0;                             /* Desde izquierda 0 */
+    width: 100vw;                        /* Ancho completo de la ventana */
+    height: 100vh;                       /* Altura completa de la ventana */
+    overflow: hidden;                    /* Ocultar desbordamiento */
+    display: block !important;          /* Mostrar siempre como bloque */
+    background: transparent;              /* Fondo transparente */
+  }
+  
+  /* Imagen del logo de fondo - Logo distintivo de Agroverde */
+  /* Visible para todos los usuarios como fondo decorativo */
+  .watermark-img {
+    width: 100%;                         /* Ancho completo */
+    height: 100%;                        /* Altura completa */
+    object-fit: contain;                 /* Ajustar contenido manteniendo proporción */
+    object-position: center;             /* Posición centrada */
+    opacity: 0.60 !important;           /* Opacidad al 60% - muy visible */
+    filter: grayscale(20%) brightness(1.05); /* Filtro escala de grises al 20% para apreciar mejor los colores */
+    user-select: none;                   /* No seleccionable */
+    -webkit-user-drag: none;            /* No arrastrable en WebKit */
+    pointer-events: none;                /* No interceptar eventos */
+    position: absolute;                  /* Posición absoluta */
+    top: 50%;                            /* Desde arriba 50% */
+    left: 50%;                           /* Desde izquierda 50% */
+    transform: translate(-50%, -50%);     /* Centrar perfectamente */
+    max-width: 65%;                      /* Ancho máximo 65% del viewport */
+    max-height: 65%;                     /* Altura máxima 65% del viewport */
+    min-width: 500px;                    /* Ancho mínimo para mantener visibilidad */
+    min-height: 500px;                   /* Altura mínima para mantener visibilidad */
+    z-index: 0;                          /* Asegurar que esté en el fondo */
+    display: block !important;           /* Forzar visualización */
+  }
+  
+  /* Ajuste del logo de fondo en pantallas pequeñas */
+  @media (max-width: 768px) {
+    .watermark-img {
+      max-width: 90%;                    /* Ancho máximo 90% en móviles */
+      max-height: 90%;                   /* Altura máxima 90% en móviles */
+      min-width: 300px;                  /* Ancho mínimo reducido en móviles */
+      min-height: 300px;                 /* Altura mínima reducida en móviles */
+      opacity: 0.6 !important;         /* Opacidad al 45% en móviles */
+    }
+  }
+  
+  /* Login fullscreen - Login a pantalla completa */
+  .login-fullscreen {
+    position: fixed;                     /* Posición fija */
+    top: 0;                              /* Desde arriba 0 */
+    left: 0;                             /* Desde izquierda 0 */
+    width: 100vw;                        /* Ancho completo de la ventana */
+    height: 100vh;                       /* Altura completa de la ventana */
+    z-index: 1;                          /* Nivel de apilamiento */
+    overflow: hidden;                    /* Ocultar desbordamiento */
+  }
+  
+  /* Object fit para imágenes - Controlar cómo se ajustan las imágenes */
+  .object-fit-cover {
+    object-fit: cover;                   /* Cubrir todo el espacio manteniendo proporción */
+  }
+  
+  /* Login Layout - Panel dividido para login */
+  .login-container {
+    min-height: 100vh;                   /* Altura mínima de pantalla completa */
+    display: flex;                       /* Mostrar como flex */
+  }
+  
+  .login-left-panel {
+    display: none;                       /* Oculto por defecto en móviles */
+    position: relative;                  /* Posición relativa */
+    background-size: cover;              /* Cubrir todo el espacio */
+    background-position: center;         /* Posición centrada */
+  }
+  
+  .login-left-overlay {
+    position: absolute;                  /* Posición absoluta */
+    inset: 0;                            /* Cubrir todo el espacio del padre */
+    background: linear-gradient(to bottom right, rgba(20, 83, 45, 0.9), rgba(6, 78, 59, 0.9)); /* Gradiente verde oscuro */
+    display: flex;                       /* Mostrar como flex */
+    flex-direction: column;              /* Dirección vertical */
+    align-items: center;                 /* Centrar horizontalmente */
+    justify-content: center;             /* Centrar verticalmente */
+    padding: 3rem;                       /* Padding */
+    color: white;                        /* Texto blanco */
+  }
+  
+  .login-right-panel {
+    width: 100%;                         /* Ancho completo en móviles */
+    display: flex;                       /* Mostrar como flex */
+    align-items: center;                 /* Centrar verticalmente */
+    justify-content: center;             /* Centrar horizontalmente */
+    padding: 2rem;                       /* Padding */
+    background-color: white;             /* Fondo blanco */
+  }
+  
+  /* Dashboard Stats Cards - Tarjetas de estadísticas en dashboards */
+  .stat-card {
+    background-color: white;             /* Fondo blanco */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+    border: 1px solid var(--border);    /* Borde */
+    padding: var(--spacing-6);          /* Padding */
+  }
+  
+  .stat-card-header {
+    display: flex;                       /* Mostrar como flex */
+    align-items: center;                 /* Centrar verticalmente */
+    justify-content: space-between;     /* Espacio entre elementos */
+  }
+  
+  .stat-icon-green {
+    background-color: var(--green-100);  /* Fondo verde claro */
+    padding: var(--spacing-3);          /* Padding */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+  }
+  
+  .stat-icon-blue {
+    background-color: var(--blue-100);  /* Fondo azul claro */
+    padding: var(--spacing-3);          /* Padding */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+  }
+  
+  .stat-icon-yellow {
+    background-color: var(--yellow-100); /* Fondo amarillo claro */
+    padding: var(--spacing-3);          /* Padding */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+  }
+  
+  /* Product Cards - Tarjetas de productos */
+  .product-card {
+    background-color: white;             /* Fondo blanco */
+    border: 1px solid var(--border);    /* Borde */
+    border-radius: var(--radius-lg);     /* Bordes redondeados */
+    overflow: hidden;                   /* Ocultar desbordamiento */
+    transition: all 0.2s ease-in-out;  /* Transición suave */
+    cursor: pointer;                    /* Cursor de puntero */
+  }
+  
+  .product-card:hover {
+    box-shadow: var(--shadow-lg);       /* Sombra grande al pasar el mouse */
+    transform: translateY(-2px);         /* Elevar ligeramente */
+  }
+  
+  .product-image {
+    width: 100%;                        /* Ancho completo */
+    height: 200px;                      /* Altura fija 200px */
+    object-fit: cover;                  /* Cubrir espacio manteniendo proporción */
+  }
+  
+  .product-info {
+    padding: var(--spacing-4);          /* Padding */
+  }
+  
+  .product-price {
+    font-size: var(--text-xl);          /* Tamaño de fuente extra grande */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+    color: var(--green-600);            /* Color verde principal */
+  }
+  
+  /* Marca de agua Agroverde - Texto de marca de agua */
+  .watermark {
+    position: fixed;                    /* Posición fija */
+    bottom: 1rem;                       /* Desde abajo 1rem */
+    right: 1rem;                        /* Desde derecha 1rem */
+    opacity: 0.3;                       /* Opacidad 30% */
+    pointer-events: none;               /* No interceptar eventos */
+    z-index: 9999;                     /* Nivel de apilamiento muy alto */
+    display: flex;                      /* Mostrar como flex */
+    align-items: center;                /* Centrar verticalmente */
+    gap: var(--spacing-2);              /* Espacio entre elementos */
+    color: var(--gray-400);             /* Color gris */
+    font-size: var(--text-sm);          /* Tamaño de fuente pequeño */
+  }
+  
+  /* Navegación superior - Barra de navegación */
+  .navbar {
+    background-color: white;             /* Fondo blanco */
+    border-bottom: 1px solid var(--border); /* Borde inferior */
+    padding: var(--spacing-4) 0;        /* Padding vertical */
+  }
+  
+  .navbar-green {
+    background-color: var(--green-600); /* Fondo verde principal */
+    color: white;                        /* Texto blanco */
+  }
+  
+  .navbar-blue {
+    background-color: var(--blue-600);  /* Fondo azul principal */
+    color: white;                        /* Texto blanco */
+  }
+  
+  /* Sidebar - Barra lateral */
+  .sidebar {
+    width: 250px;                       /* Ancho fijo 250px */
+    background-color: white;             /* Fondo blanco */
+    border-right: 1px solid var(--border); /* Borde derecho */
+    padding: var(--spacing-6) 0;        /* Padding vertical */
+    height: 100vh;                      /* Altura de pantalla completa */
+    overflow-y: auto;                   /* Scroll vertical automático */
+    position: fixed;                    /* Posición fija */
+    left: 0;                            /* Desde izquierda 0 */
+    top: 0;                             /* Desde arriba 0 */
+  }
+  
+  .sidebar-item {
+    padding: var(--spacing-3) var(--spacing-6); /* Padding */
+    display: flex;                      /* Mostrar como flex */
+    align-items: center;                /* Centrar verticalmente */
+    gap: var(--spacing-3);             /* Espacio entre elementos */
+    cursor: pointer;                    /* Cursor de puntero */
+    transition: all 0.2s ease-in-out;  /* Transición suave */
+    color: var(--foreground);           /* Color de texto */
+  }
+  
+  .sidebar-item:hover {
+    background-color: var(--gray-50);  /* Fondo gris claro al pasar el mouse */
+  }
+  
+  .sidebar-item.active {
+    background-color: var(--green-50);  /* Fondo verde claro cuando está activo */
+    color: var(--green-700);            /* Texto verde oscuro */
+    border-right: 3px solid var(--green-600); /* Borde derecho verde */
+  }
+  
+  /* Main Content Area - Área de contenido principal */
+  .main-content {
+    margin-left: 250px;                  /* Margen izquierdo para sidebar */
+    padding: var(--spacing-6);          /* Padding */
+    min-height: 100vh;                   /* Altura mínima de pantalla completa */
+  }
+  
+  /* Carrito de compras - Badge del carrito */
+  .cart-badge {
+    position: absolute;                  /* Posición absoluta */
+    top: -8px;                           /* Desde arriba -8px */
+    right: -8px;                         /* Desde derecha -8px */
+    background-color: var(--red-600);    /* Fondo rojo */
+    color: white;                        /* Texto blanco */
+    border-radius: 9999px;               /* Forma circular */
+    width: 20px;                        /* Ancho 20px */
+    height: 20px;                       /* Altura 20px */
+    display: flex;                      /* Mostrar como flex */
+    align-items: center;                /* Centrar verticalmente */
+    justify-content: center;            /* Centrar horizontalmente */
+    font-size: var(--text-xs);          /* Tamaño de fuente extra pequeño */
+    font-weight: var(--font-weight-medium); /* Peso medio */
+  }
+  
+  /* Modales - Ventanas modales */
+  .modal-overlay {
+    position: fixed;                     /* Posición fija */
+    inset: 0;                            /* Cubrir toda la pantalla */
+    background-color: rgba(0, 0, 0, 0.5); /* Fondo negro semi-transparente */
+    display: flex;                      /* Mostrar como flex */
+    align-items: center;                /* Centrar verticalmente */
+    justify-content: center;            /* Centrar horizontalmente */
+    z-index: 100;                       /* Nivel de apilamiento */
+  }
+  
+  .modal-content {
+    background-color: white;             /* Fondo blanco */
+    border-radius: var(--radius-lg);     /* Bordes redondeados */
+    padding: var(--spacing-6);          /* Padding */
+    max-width: 500px;                   /* Ancho máximo 500px */
+    width: 90%;                         /* Ancho 90% */
+    max-height: 90vh;                   /* Altura máxima 90% de la ventana */
+    overflow-y: auto;                    /* Scroll vertical automático */
+  }
+  
+  /* ========================================
+     RESPONSIVE DESIGN (MEDIA QUERIES)
+     Estilos adaptativos para diferentes tamaños de pantalla
+     ======================================== */
+  
+  /* Large screens (lg) - Pantallas grandes desde 1024px */
+  @media (min-width: 1024px) {
+    .lg\:block {
+      display: block;                    /* Mostrar como bloque */
+    }
+    
+    .lg\:flex {
+      display: flex;                     /* Mostrar como flex */
+    }
+    
+    .lg\:hidden {
+      display: none;                     /* Ocultar */
+    }
+    
+    .lg\:w-1\/2 {
+      width: 50%;                       /* Ancho mitad */
+    }
+    
+    .login-left-panel {
+      display: block;                   /* Mostrar panel izquierdo del login */
+      width: 50%;                       /* Ancho mitad */
+    }
+    
+    .login-right-panel {
+      width: 50%;                       /* Ancho mitad */
+    }
+  }
+  
+  /* Medium screens (md) - Pantallas medianas desde 768px */
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 columnas en grid */
+    }
+    
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 columnas en grid */
+    }
+    
+    .md\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 columnas en grid */
+    }
+    
+    .md\:flex {
+      display: flex;                     /* Mostrar como flex */
+    }
+    
+    .md\:hidden {
+      display: none;                     /* Ocultar */
+    }
+  }
+  
+  /* Small screens - Pantallas pequeñas menores a 768px */
+  @media (max-width: 767px) {
+    .sidebar {
+      display: none;                     /* Ocultar sidebar en móviles */
+    }
+    
+    .main-content {
+      margin-left: 0;                    /* Sin margen izquierdo */
+      padding: var(--spacing-4);         /* Padding reducido */
+    }
+    
+    .container {
+      padding-left: var(--spacing-3);    /* Padding izquierdo reducido */
+      padding-right: var(--spacing-3);   /* Padding derecho reducido */
+    }
+    
+    h1 {
+      font-size: var(--text-xl);         /* Tamaño de fuente reducido para h1 */
+    }
+    
+    h2 {
+      font-size: var(--text-lg);         /* Tamaño de fuente reducido para h2 */
+    }
+  }
+  
+  /* ========================================
+     UTILITY CLASSES ADICIONALES
+     Clases utilitarias adicionales
+     ======================================== */
+  
+  /* Truncate text - Cortar texto con puntos suspensivos */
+  .truncate {
+    overflow: hidden;                    /* Ocultar desbordamiento */
+    text-overflow: ellipsis;            /* Puntos suspensivos */
+    white-space: nowrap;                 /* Sin saltos de línea */
+  }
+  
+  /* Line clamp - Limitar líneas de texto */
+  .line-clamp-2 {
+    overflow: hidden;                    /* Ocultar desbordamiento */
+    display: -webkit-box;               /* Caja WebKit */
+    -webkit-box-orient: vertical;        /* Orientación vertical */
+    -webkit-line-clamp: 2;               /* Limitar a 2 líneas */
+    line-clamp: 2;                       /* Limitar a 2 líneas (estándar) */
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;                    /* Ocultar desbordamiento */
+    display: -webkit-box;               /* Caja WebKit */
+    -webkit-box-orient: vertical;        /* Orientación vertical */
+    -webkit-line-clamp: 3;               /* Limitar a 3 líneas */
+    line-clamp: 3;                       /* Limitar a 3 líneas (estándar) */
+  }
+  
+  /* Aspect ratio - Mantener proporción de aspecto */
+  .aspect-square {
+    aspect-ratio: 1 / 1;                /* Proporción cuadrada */
+  }
+  
+  .aspect-video {
+    aspect-ratio: 16 / 9;                /* Proporción de video */
+  }
+  
+  /* Object fit - Controlar cómo se ajustan las imágenes */
+  .object-cover {
+    object-fit: cover;                   /* Cubrir espacio manteniendo proporción */
+  }
+  
+  .object-contain {
+    object-fit: contain;                 /* Contener dentro del espacio */
+  }
+  
+  /* Pointer events - Controlar eventos del mouse */
+  .pointer-events-none {
+    pointer-events: none;               /* Deshabilitar eventos del mouse */
+  }
+  
+  /* Select none - Prevenir selección de texto */
+  .select-none {
+    user-select: none;                   /* No seleccionable */
+  }
+  
+  /* Scrollbar styling - Estilos personalizados para barras de desplazamiento */
+  ::-webkit-scrollbar {
+    width: 8px;                         /* Ancho de la barra */
+    height: 8px;                        /* Altura de la barra */
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--gray-100);        /* Fondo de la pista */
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gray-400);        /* Fondo del pulgar */
+    border-radius: var(--radius-lg);    /* Bordes redondeados */
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-500);        /* Fondo del pulgar al pasar el mouse */
+  }
+  
+  /* ========================================
+     PRINT STYLES
+     Estilos para impresión
+     ======================================== */
+  @media print {
+    .no-print {
+      display: none !important;          /* Ocultar elementos no imprimibles */
+    }
+    
+    .watermark {
+      display: none !important;          /* Ocultar marca de agua al imprimir */
+    }
+    
+    body {
+      background: white;                 /* Fondo blanco al imprimir */
+    }
+  }
+  
+  /* ========================================
+     FOCUS VISIBLE
+     Estilos para elementos enfocados (accesibilidad)
+     ======================================== */
+  :focus-visible {
+    outline: 2px solid var(--green-600); /* Contorno verde al enfocar */
+    outline-offset: 2px;                /* Separación del contorno */
+  }
+  
+  /* ========================================
+     ACCESIBILIDAD
+     Clases para mejorar la accesibilidad
+     ======================================== */
+  .sr-only {
+    position: absolute;                  /* Posición absoluta */
+    width: 1px;                         /* Ancho mínimo */
+    height: 1px;                        /* Altura mínima */
+    padding: 0;                         /* Sin padding */
+    margin: -1px;                       /* Margen negativo */
+    overflow: hidden;                   /* Ocultar desbordamiento */
+    clip: rect(0, 0, 0, 0);             /* Recortar */
+    white-space: nowrap;                /* Sin saltos de línea */
+    border-width: 0;                     /* Sin borde */
+  }
+  
+          /* ========================================
+             ESTILOS DEL BOTÓN DEL CARRITO
+             Mejoras visuales para el botón del carrito en el header
+             ======================================== */
+          /* Botón del carrito en el header */
+          #cart-button {
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.5rem;
+          }
+          
+          /* Efecto hover para el botón del carrito */
+          #cart-button:hover {
+            background-color: rgba(22, 163, 74, 0.1);
+            transform: scale(1.05);
+          }
+          
+          /* Badge del carrito mejorado */
+          #cart-badge {
+            font-weight: 600;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          
+          /* ========================================
+             ESTADOS DE CLICK - Borde Verde Redondeado
+             Borde verde que aparece al hacer clic en elementos interactivos
+             ======================================== */
+          
+          /* Clase para elementos clickeables que pueden tener estado activo */
+          .clickable-item {
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+          }
+          
+          /* Estado activo: borde verde redondeado al hacer clic */
+          .clickable-item.active {
+            outline: none !important;
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a botones de Bootstrap */
+          .btn.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a tarjetas (cards) */
+          .card.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a elementos de lista */
+          .list-group-item.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a elementos de navegación */
+          .nav-link.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a inputs y selects cuando están activos */
+          .form-control.clickable-item.active,
+          .form-select.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Aplicar a cualquier elemento div clickeable */
+          div.clickable-item.active {
+            border: 2px solid #16a34a !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.25) !important;
+          }
+          
+          /* Transición suave al cambiar de estado */
+          .clickable-item {
+            transition: border-color 0.2s ease-in-out, 
+                        border-radius 0.2s ease-in-out,
+                        box-shadow 0.2s ease-in-out;
+          }
+          
+          /* ========================================
+             FIN DE ESTILOS AGROVERDE
+             ======================================== */

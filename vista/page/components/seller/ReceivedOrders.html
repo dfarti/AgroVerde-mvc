@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos Recibidos - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             ENCABEZADO DE PEDIDOS RECIBIDOS
+             ======================================== -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="mb-4">
+            <!-- text-primary: Texto azul primario (Bootstrap) -->
+            <h1 class="text-primary">Pedidos Recibidos</h1>
+            <!-- text-muted: Texto gris (Bootstrap) -->
+            <!-- mt-2: Margen superior de 0.5rem -->
+            <p id="received-orders-count" class="text-muted mt-2">0 pedidos recibidos</p>
+        </div>
+        
+        <!-- ========================================
+             ESTADO VACÍO DE PEDIDOS
+             Se muestra cuando no hay pedidos recibidos
+             ======================================== -->
+        <!-- d-none: Oculto por defecto (se muestra cuando está vacío) -->
+        <div id="received-orders-empty" class="d-none">
+            <!-- card: Tarjeta de Bootstrap -->
+            <div class="card">
+                <!-- card-body: Cuerpo de la tarjeta -->
+                <!-- text-center: Texto centrado -->
+                <!-- py-5: Padding vertical de 3rem -->
+                <div class="card-body text-center py-5">
+                    <!-- text-muted: Texto gris -->
+                    <!-- mb-0: Sin margen inferior -->
+                    <p class="text-muted mb-0">No has recibido pedidos aún</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             LISTA DE PEDIDOS RECIBIDOS
+             Contenedor donde se renderizarán los pedidos dinámicamente
+             ======================================== -->
+        <div id="received-orders-list">
+            <!-- RECEIVED_ORDERS_PLACEHOLDER -->
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

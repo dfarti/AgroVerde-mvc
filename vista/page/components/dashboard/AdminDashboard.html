@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrador - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             BANNER DE BIENVENIDA DEL ADMINISTRADOR
+             ======================================== -->
+        <!-- rounded-3: Bordes redondeados nivel 3 (Bootstrap) -->
+        <!-- p-5: Padding de 3rem -->
+        <!-- text-white: Texto blanco -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="rounded-3 p-5 text-white mb-4" style="background: linear-gradient(to right, #16a34a, #15803d);">
+            <!-- mb-2: Margen inferior de 0.5rem -->
+            <h1 class="mb-2">Panel de Administración</h1>
+            <!-- mb-0: Sin margen inferior -->
+            <p id="admin-welcome" class="mb-0" style="color: #dcfce7;">Sistema de gestión y monitoreo de Agroverde</p>
+        </div>
+        
+        <!-- ========================================
+             TARJETAS DE MÉTRICAS PRINCIPALES
+             ======================================== -->
+        <!-- row: Fila de Bootstrap (sistema de grid) -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- col-md-6: 6 columnas en pantallas medianas (≥768px) -->
+            <!-- col-lg-3: 3 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-md-6 col-lg-3">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- d-flex: Display flex -->
+                        <!-- align-items-center: Centrar verticalmente -->
+                        <!-- justify-content-between: Espacio entre elementos -->
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <!-- text-muted: Texto gris -->
+                                <!-- mb-1: Margen inferior de 0.25rem -->
+                                <!-- small: Texto pequeño (Bootstrap) -->
+                                <p class="text-muted mb-1 small">Usuarios Totales</p>
+                                <!-- text-success: Texto verde -->
+                                <!-- mb-0: Sin margen inferior -->
+                                <!-- fs-4: Tamaño de fuente 4 (Bootstrap) -->
+                                <!-- fw-bold: Fuente en negrita -->
+                                <p id="total-users" class="text-success mb-0 fs-4 fw-bold">0</p>
+                                <!-- text-muted: Texto gris -->
+                                <!-- small: Texto pequeño -->
+                                <p class="text-muted mb-0 small" id="vendors-count">+0 vendedores</p>
+                            </div>
+                            <!-- Icono de la métrica -->
+                            <!-- bg-primary: Fondo azul primario (Bootstrap) -->
+                            <!-- bg-opacity-25: Opacidad del fondo 25% -->
+                            <!-- p-3: Padding de 1rem -->
+                            <!-- rounded: Bordes redondeados -->
+                            <div class="bg-primary bg-opacity-25 p-3 rounded">
+                                <!-- icon-xl: Icono extra grande (24px) -->
+                                <!-- text-primary: Texto azul primario -->
+                                <svg class="icon-xl text-primary" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Productos Totales -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Productos Totales</p>
+                                <p id="total-products-admin" class="text-success mb-0 fs-4 fw-bold">0</p>
+                                <!-- text-warning: Texto amarillo (Bootstrap) -->
+                                <p class="text-warning mb-0 small" id="pending-products-count">0 pendientes</p>
+                            </div>
+                            <!-- bg-success: Fondo verde -->
+                            <!-- bg-opacity-25: Opacidad del fondo 25% -->
+                            <div class="bg-success bg-opacity-25 p-3 rounded">
+                                <!-- text-success: Texto verde -->
+                                <svg class="icon-xl text-success" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Pedidos Totales -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Pedidos Totales</p>
+                                <p id="total-orders-admin" class="text-success mb-0 fs-4 fw-bold">0</p>
+                                <p class="text-warning mb-0 small" id="pending-orders-count">0 pendientes</p>
+                            </div>
+                            <!-- bg-warning: Fondo amarillo -->
+                            <div class="bg-warning bg-opacity-25 p-3 rounded">
+                                <!-- text-warning: Texto amarillo -->
+                                <svg class="icon-xl text-warning" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Ingresos del Mes -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Ingresos del Mes</p>
+                                <p id="total-revenue" class="text-success mb-0 fs-4 fw-bold">$0.00</p>
+                                <p class="text-success mb-0 small" id="revenue-growth">+0%</p>
+                            </div>
+                            <!-- bg-info: Fondo azul claro (Bootstrap) -->
+                            <div class="bg-info bg-opacity-25 p-3 rounded">
+                                <!-- text-info: Texto azul claro -->
+                                <svg class="icon-xl text-info" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             ALERTAS DE ACCIONES PENDIENTES
+             ======================================== -->
+        <div class="row g-3 mb-4">
+            <!-- Alerta de productos pendientes -->
+            <!-- col-md-6: 6 columnas en pantallas medianas -->
+            <div class="col-md-6">
+                <!-- alert: Estilo de alerta de Bootstrap -->
+                <!-- alert-warning: Alerta de advertencia (amarilla) -->
+                <!-- d-flex: Display flex -->
+                <!-- align-items-center: Centrar verticalmente -->
+                <!-- mb-0: Sin margen inferior -->
+                <!-- role="alert": Rol de accesibilidad -->
+                <div class="alert alert-warning d-flex align-items-center mb-0" role="alert">
+                    <!-- icon-lg: Icono grande (20px) -->
+                    <!-- me-2: Margen derecho de 0.5rem (Bootstrap) -->
+                    <svg class="icon-lg me-2" style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    <!-- flex-grow-1: Crecer para ocupar espacio disponible -->
+                    <div class="flex-grow-1">
+                        <!-- strong: Texto en negrita -->
+                        <strong id="pending-products-alert">12 productos</strong> pendientes de aprobación
+                        <!-- alert-link: Enlace dentro de alerta (Bootstrap) -->
+                        <!-- ms-2: Margen izquierdo de 0.5rem (Bootstrap) -->
+                        <a href="#" onclick="navigateTo('product-management'); return false;" class="alert-link ms-2">Revisar ahora</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Alerta de pedidos pendientes -->
+            <div class="col-md-6">
+                <!-- alert-info: Alerta informativa (azul) -->
+                <div class="alert alert-info d-flex align-items-center mb-0" role="alert">
+                    <svg class="icon-lg me-2" style="width: 1.25rem; height: 1.25rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <div class="flex-grow-1">
+                        <strong id="pending-orders-alert">24 pedidos</strong> requieren atención
+                        <a href="#" onclick="navigateTo('order-management'); return false;" class="alert-link ms-2">Ver pedidos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             BOTONES DE ACCESO RÁPIDO
+             ======================================== -->
+        <div class="row g-3 mb-4">
+            <!-- Botón de Gestión de Usuarios -->
+            <div class="col-md-6 col-lg-3">
+                <!-- btn: Estilo de botón de Bootstrap -->
+                <!-- btn-light: Botón claro (fondo blanco/gris claro) -->
+                <!-- w-100: Ancho 100% -->
+                <!-- d-flex: Display flex -->
+                <!-- flex-column: Dirección vertical -->
+                <!-- align-items-center: Centrar horizontalmente -->
+                <!-- p-4: Padding de 1.5rem -->
+                <!-- border: Borde -->
+                <button onclick="navigateTo('user-management')" class="btn btn-light w-100 d-flex flex-column align-items-center p-4 border">
+                    <!-- icon-2xl: Icono 2x grande (32px) -->
+                    <!-- mb-2: Margen inferior de 0.5rem -->
+                    <!-- text-success: Texto verde -->
+                    <svg class="icon-2xl mb-2 text-success" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- fw-medium: Fuente peso medio -->
+                    <span class="fw-medium">Gestionar Usuarios</span>
+                </button>
+            </div>
+            <!-- Botón de Gestión de Productos -->
+            <div class="col-md-6 col-lg-3">
+                <button onclick="navigateTo('product-management')" class="btn btn-light w-100 d-flex flex-column align-items-center p-4 border">
+                    <svg class="icon-2xl mb-2 text-success" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    <span class="fw-medium">Gestionar Productos</span>
+                </button>
+            </div>
+            <!-- Botón de Gestión de Pedidos -->
+            <div class="col-md-6 col-lg-3">
+                <button onclick="navigateTo('order-management')" class="btn btn-light w-100 d-flex flex-column align-items-center p-4 border">
+                    <svg class="icon-2xl mb-2 text-success" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                    <span class="fw-medium">Gestionar Pedidos</span>
+                </button>
+            </div>
+            <!-- Botón de Ver Reportes -->
+            <div class="col-md-6 col-lg-3">
+                <button onclick="navigateTo('reports')" class="btn btn-light w-100 d-flex flex-column align-items-center p-4 border">
+                    <svg class="icon-2xl mb-2 text-success" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    <span class="fw-medium">Ver Reportes</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECCIÓN DE GRÁFICOS Y ESTADÍSTICAS
+             ======================================== -->
+        <!-- row: Fila de Bootstrap -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Gráfico de líneas: Ingresos en el tiempo -->
+            <!-- col-lg-8: 8 columnas en pantallas grandes -->
+            <div class="col-lg-8">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Ingresos Mensuales</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico de líneas -->
+                        <canvas id="revenue-line-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Gráfico circular: Distribución de usuarios por rol -->
+            <!-- col-lg-4: 4 columnas en pantallas grandes -->
+            <div class="col-lg-4">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Usuarios por Rol</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico circular -->
+                        <canvas id="users-pie-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- row: Fila de Bootstrap -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Gráfico de barras: Productos por categoría -->
+            <!-- col-lg-6: 6 columnas en pantallas grandes -->
+            <div class="col-lg-6">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Productos por Categoría</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico de barras -->
+                        <canvas id="products-bar-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Gráfico de columnas: Pedidos por estado -->
+            <!-- col-lg-6: 6 columnas en pantallas grandes -->
+            <div class="col-lg-6">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Pedidos por Estado</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico de columnas -->
+                        <canvas id="orders-column-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECCIÓN DE ACTIVIDAD RECIENTE
+             ======================================== -->
+        <!-- card: Tarjeta de Bootstrap -->
+        <div class="card">
+            <!-- card-header: Encabezado de la tarjeta -->
+            <div class="card-header">
+                <!-- mb-0: Sin margen inferior -->
+                <h2 class="mb-0">Actividad Reciente del Sistema</h2>
+            </div>
+            <!-- card-body: Cuerpo de la tarjeta -->
+            <div class="card-body">
+                <!-- Contenedor donde se renderizará la actividad reciente dinámicamente -->
+                <div id="recent-activity">
+                    <!-- RECENT_ACTIVITY_PLACEHOLDER -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

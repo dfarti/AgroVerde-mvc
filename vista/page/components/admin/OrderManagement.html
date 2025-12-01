@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pedidos - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             ENCABEZADO DE GESTIÓN DE PEDIDOS
+             ======================================== -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="mb-4">
+            <!-- text-success: Texto verde (Bootstrap) -->
+            <h1 class="text-success">Gestión de Pedidos</h1>
+            <!-- text-muted: Texto gris (Bootstrap) -->
+            <!-- mt-2: Margen superior de 0.5rem -->
+            <p id="orders-count-admin" class="text-muted mt-2">Total: 0 pedidos</p>
+        </div>
+        
+        <!-- ========================================
+             LISTA DE PEDIDOS
+             Contenedor donde se renderizarán los pedidos dinámicamente
+             ======================================== -->
+        <div id="admin-orders-list">
+            <!-- ADMIN_ORDERS_PLACEHOLDER -->
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

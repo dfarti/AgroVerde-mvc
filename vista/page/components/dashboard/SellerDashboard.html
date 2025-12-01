@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Vendedor - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             BANNER DE BIENVENIDA DEL VENDEDOR
+             ======================================== -->
+        <!-- bg-primary: Fondo azul primario (Bootstrap) -->
+        <!-- bg-gradient: Gradiente de fondo -->
+        <!-- rounded-3: Bordes redondeados nivel 3 -->
+        <!-- p-5: Padding de 3rem -->
+        <!-- text-white: Texto blanco -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="bg-primary bg-gradient rounded-3 p-5 text-white mb-4">
+            <!-- mb-2: Margen inferior de 0.5rem -->
+            <h1 class="mb-2">Panel del Vendedor</h1>
+            <!-- mb-3: Margen inferior de 1rem -->
+            <p id="seller-welcome" class="mb-3" style="color: #dbeafe;">Bienvenido, Usuario</p>
+            <!-- btn: Estilo de botón de Bootstrap -->
+            <!-- btn-light: Botón claro (fondo blanco) -->
+            <!-- text-primary: Texto azul primario -->
+            <button onclick="navigateTo('register-product')" class="btn btn-light text-primary">
+                <!-- icon: Clase base de icono -->
+                <!-- me-2: Margen derecho de 0.5rem (Bootstrap) -->
+                <svg class="icon me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Publicar Nuevo Producto
+            </button>
+        </div>
+        
+        <!-- ========================================
+             TARJETAS DE MÉTRICAS DEL VENDEDOR
+             ======================================== -->
+        <!-- row: Fila de Bootstrap (sistema de grid) -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Tarjeta de Productos Publicados -->
+            <!-- col-md-6: 6 columnas en pantallas medianas (≥768px) -->
+            <!-- col-lg-3: 3 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-md-6 col-lg-3">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- d-flex: Display flex -->
+                        <!-- align-items-center: Centrar verticalmente -->
+                        <!-- justify-content-between: Espacio entre elementos -->
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <!-- text-muted: Texto gris -->
+                                <!-- mb-1: Margen inferior de 0.25rem -->
+                                <!-- small: Texto pequeño (Bootstrap) -->
+                                <p class="text-muted mb-1 small">Productos Publicados</p>
+                                <!-- text-primary: Texto azul primario -->
+                                <!-- mb-0: Sin margen inferior -->
+                                <!-- fs-4: Tamaño de fuente 4 (Bootstrap) -->
+                                <!-- fw-bold: Fuente en negrita -->
+                                <p id="total-products" class="text-primary mb-0 fs-4 fw-bold">0</p>
+                            </div>
+                            <!-- Icono de la métrica -->
+                            <!-- bg-primary: Fondo azul primario -->
+                            <!-- bg-opacity-25: Opacidad del fondo 25% -->
+                            <!-- p-3: Padding de 1rem -->
+                            <!-- rounded: Bordes redondeados -->
+                            <div class="bg-primary bg-opacity-25 p-3 rounded">
+                                <!-- icon-xl: Icono extra grande (24px) -->
+                                <!-- text-primary: Texto azul primario -->
+                                <svg class="icon-xl text-primary" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Productos Activos -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Productos Activos</p>
+                                <p id="active-products" class="text-primary mb-0 fs-4 fw-bold">0</p>
+                            </div>
+                            <!-- bg-success: Fondo verde -->
+                            <div class="bg-success bg-opacity-25 p-3 rounded">
+                                <!-- text-success: Texto verde -->
+                                <svg class="icon-xl text-success" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Pedidos Recientes -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Pedidos Recientes</p>
+                                <p id="recent-orders" class="text-primary mb-0 fs-4 fw-bold">0</p>
+                            </div>
+                            <!-- bg-warning: Fondo amarillo -->
+                            <div class="bg-warning bg-opacity-25 p-3 rounded">
+                                <!-- text-warning: Texto amarillo -->
+                                <svg class="icon-xl text-warning" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tarjeta de Ventas Totales -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div>
+                                <p class="text-muted mb-1 small">Ventas Totales</p>
+                                <p id="total-sales" class="text-primary mb-0 fs-4 fw-bold">$0.00</p>
+                            </div>
+                            <!-- bg-info: Fondo azul claro -->
+                            <div class="bg-info bg-opacity-25 p-3 rounded">
+                                <!-- text-info: Texto azul claro -->
+                                <svg class="icon-xl text-info" style="width: 1.5rem; height: 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECCIÓN DE PRODUCTOS Y RENDIMIENTO
+             ======================================== -->
+        <!-- row: Fila de Bootstrap -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Columna de Mis Productos (8 columnas en pantallas grandes) -->
+            <!-- col-lg-8: 8 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-lg-8">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <!-- d-flex: Display flex -->
+                    <!-- align-items-center: Centrar verticalmente -->
+                    <!-- justify-content-between: Espacio entre elementos -->
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h2 class="mb-0">Mis Productos</h2>
+                        <!-- btn: Estilo de botón de Bootstrap -->
+                        <!-- btn-link: Botón estilo enlace -->
+                        <!-- text-primary: Texto azul primario -->
+                        <!-- text-decoration-none: Sin decoración de texto -->
+                        <!-- p-0: Sin padding -->
+                        <button onclick="navigateTo('my-products')" class="btn btn-link text-primary text-decoration-none p-0">Ver Todos</button>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <!-- Contenedor donde se renderizarán los productos dinámicamente -->
+                    <div class="card-body" id="my-products-container">
+                        <!-- MY_PRODUCTS_PLACEHOLDER -->
+                    </div>
+                </div>
+            </div>
+            <!-- Columna de Rendimiento Mensual (4 columnas en pantallas grandes) -->
+            <!-- col-lg-4: 4 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="mb-0">Rendimiento Mensual</h2>
+                    </div>
+                    <!-- Contenedor donde se renderizará el rendimiento mensual dinámicamente -->
+                    <div class="card-body" id="monthly-performance">
+                        <!-- MONTHLY_PERFORMANCE_PLACEHOLDER -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECCIÓN DE GRÁFICOS Y ESTADÍSTICAS
+             ======================================== -->
+        <!-- row: Fila de Bootstrap -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Gráfico de líneas: Ventas en el tiempo -->
+            <!-- col-lg-8: 8 columnas en pantallas grandes -->
+            <div class="col-lg-8">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Ventas Mensuales</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico de líneas -->
+                        <canvas id="sales-line-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Gráfico circular: Distribución de pedidos por estado -->
+            <!-- col-lg-4: 4 columnas en pantallas grandes -->
+            <div class="col-lg-4">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Pedidos por Estado</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico circular -->
+                        <canvas id="orders-pie-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- row: Fila de Bootstrap -->
+        <!-- g-3: Gap de 0.75rem entre columnas -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="row g-3 mb-4">
+            <!-- Gráfico de barras: Productos más vendidos -->
+            <!-- col-lg-12: 12 columnas (ancho completo) -->
+            <div class="col-lg-12">
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h3 class="mb-0">Productos Más Vendidos</h3>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Contenedor para el gráfico de barras -->
+                        <canvas id="top-products-bar-chart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             SECCIÓN DE ACCIONES RÁPIDAS
+             ======================================== -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">Acciones Rápidas</h2>
+            </div>
+            <div class="card-body">
+                <!-- row: Fila de Bootstrap -->
+                <!-- g-3: Gap de 0.75rem entre columnas -->
+                <div class="row g-3">
+                    <!-- Botón de Publicar Producto -->
+                    <!-- col-md-4: 4 columnas en pantallas medianas (≥768px) -->
+                    <div class="col-md-4">
+                        <!-- btn: Estilo de botón de Bootstrap -->
+                        <!-- btn-outline-primary: Botón con borde azul primario (Bootstrap) -->
+                        <!-- w-100: Ancho 100% -->
+                        <!-- d-flex: Display flex -->
+                        <!-- flex-column: Dirección vertical -->
+                        <!-- align-items-center: Centrar horizontalmente -->
+                        <!-- p-4: Padding de 1.5rem -->
+                        <button onclick="navigateTo('register-product')" class="btn btn-outline-primary w-100 d-flex flex-column align-items-center p-4">
+                            <!-- icon-2xl: Icono 2x grande (32px) -->
+                            <!-- mb-2: Margen inferior de 0.5rem -->
+                            <!-- text-primary: Texto azul primario -->
+                            <svg class="icon-2xl mb-2 text-primary" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <!-- fw-medium: Fuente peso medio -->
+                            <span class="fw-medium">Publicar Producto</span>
+                        </button>
+                    </div>
+                    <!-- Botón de Gestionar Inventario -->
+                    <div class="col-md-4">
+                        <button onclick="navigateTo('received-orders')" class="btn btn-outline-primary w-100 d-flex flex-column align-items-center p-4">
+                            <svg class="icon-2xl mb-2 text-primary" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="fw-medium">Gestionar Inventario</span>
+                        </button>
+                    </div>
+                    <!-- Botón de Ver Pedidos Recibidos -->
+                    <div class="col-md-4">
+                        <button onclick="navigateTo('received-orders')" class="btn btn-outline-primary w-100 d-flex flex-column align-items-center p-4">
+                            <svg class="icon-2xl mb-2 text-primary" style="width: 2rem; height: 2rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span class="fw-medium">Ver Pedidos Recibidos</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalles del Pedido - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             BOTÓN DE VOLVER
+             ======================================== -->
+        <!-- btn: Estilo de botón de Bootstrap -->
+        <!-- btn-secondary: Botón gris (Bootstrap) -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <button onclick="navigateTo('order-history')" class="btn btn-secondary mb-4">
+            <!-- icon: Clase base de icono -->
+            <!-- me-2: Margen derecho de 0.5rem (Bootstrap) -->
+            <svg class="icon me-2" style="width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            Volver al Historial
+        </button>
+        
+        <!-- ========================================
+             CONTENIDO PRINCIPAL DEL DETALLE
+             ======================================== -->
+        <!-- row: Fila de Bootstrap (sistema de grid) -->
+        <!-- g-4: Gap de 1.5rem entre columnas -->
+        <div class="row g-4">
+            <!-- Columna principal (información del pedido y chat) -->
+            <!-- col-lg-8: 8 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-lg-8">
+                <!-- Tarjeta de información del pedido -->
+                <!-- card: Tarjeta de Bootstrap -->
+                <!-- mb-4: Margen inferior de 1.5rem -->
+                <div class="card mb-4">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h2 class="mb-0" id="order-id">Pedido #ORD-0000000</h2>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Información de fecha -->
+                        <!-- mb-3: Margen inferior de 1rem -->
+                        <div class="mb-3">
+                            <!-- text-muted: Texto gris -->
+                            <!-- mb-1: Margen inferior de 0.25rem -->
+                            <!-- small: Texto pequeño (Bootstrap) -->
+                            <p class="text-muted mb-1 small">Fecha</p>
+                            <!-- mb-0: Sin margen inferior -->
+                            <!-- fw-medium: Fuente peso medio -->
+                            <p class="mb-0 fw-medium" id="order-date">-</p>
+                        </div>
+                        <!-- Información de estado -->
+                        <div class="mb-3">
+                            <p class="text-muted mb-1 small">Estado</p>
+                            <!-- badge: Estilo de badge de Bootstrap -->
+                            <span id="order-status-badge" class="badge">-</span>
+                        </div>
+                        <!-- Información de método de pago -->
+                        <div class="mb-3">
+                            <p class="text-muted mb-1 small">Método de pago</p>
+                            <!-- mb-0: Sin margen inferior -->
+                            <p class="mb-0" id="order-payment">-</p>
+                        </div>
+                        <!-- Información de total -->
+                        <div class="mb-3">
+                            <p class="text-muted mb-1 small">Total</p>
+                            <!-- mb-0: Sin margen inferior -->
+                            <!-- fs-4: Tamaño de fuente 4 (Bootstrap) -->
+                            <!-- fw-bold: Fuente en negrita -->
+                            <!-- text-success: Texto verde -->
+                            <p class="mb-0 fs-4 fw-bold text-success" id="order-total">$0.00</p>
+                        </div>
+                        <!-- Separador horizontal -->
+                        <!-- hr: Línea horizontal (Bootstrap) -->
+                        <hr>
+                        <!-- Título de productos -->
+                        <!-- mb-3: Margen inferior de 1rem -->
+                        <h5 class="mb-3">Productos</h5>
+                        <!-- Contenedor donde se renderizarán los productos del pedido dinámicamente -->
+                        <div id="order-items">
+                            <!-- ORDER_ITEMS_PLACEHOLDER -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tarjeta de chat con el vendedor -->
+                <!-- card: Tarjeta de Bootstrap -->
+                <div class="card">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <!-- d-flex: Display flex -->
+                    <!-- align-items-center: Centrar verticalmente -->
+                    <!-- justify-content-between: Espacio entre elementos -->
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h5 class="mb-0">Chat con el Vendedor</h5>
+                        <!-- badge: Estilo de badge de Bootstrap -->
+                        <!-- bg-success: Fondo verde (Bootstrap) -->
+                        <span class="badge bg-success" id="seller-name-badge">Vendedor</span>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <!-- p-0: Sin padding (para controlar el padding interno) -->
+                    <div class="card-body p-0">
+                        <!-- Área de mensajes del chat -->
+                        <!-- p-3: Padding de 1rem -->
+                        <div id="seller-chat-messages" class="p-3" style="height: 20rem; overflow-y: auto; background: #f8f9fa;">
+                            <!-- Mensaje inicial del vendedor -->
+                            <!-- mb-2: Margen inferior de 0.5rem -->
+                            <div class="mb-2">
+                                <!-- mb-0: Sin margen inferior -->
+                                <!-- small: Texto pequeño (Bootstrap) -->
+                                <!-- text-muted: Texto gris -->
+                                <p class="mb-0 small text-muted">Vendedor: ¡Hola! ¿En qué puedo ayudarte con tu pedido?</p>
+                            </div>
+                        </div>
+                        <!-- Área de entrada de mensaje -->
+                        <!-- p-3: Padding de 1rem -->
+                        <!-- border-top: Borde superior -->
+                        <div class="p-3 border-top">
+                            <!-- input-group: Grupo de input de Bootstrap (input + botón) -->
+                            <div class="input-group">
+                                <!-- form-control: Control de formulario de Bootstrap -->
+                                <input id="seller-chat-input" type="text" class="form-control" placeholder="Escribe tu mensaje...">
+                                <!-- btn: Estilo de botón de Bootstrap -->
+                                <!-- btn-success: Botón verde -->
+                                <button id="send-seller-message" class="btn btn-success">Enviar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Columna lateral (acciones) -->
+            <!-- col-lg-4: 4 columnas en pantallas grandes (≥1024px) -->
+            <div class="col-lg-4">
+                <!-- card: Tarjeta de Bootstrap -->
+                <!-- position-sticky: Posición pegajosa (se mantiene visible al hacer scroll) -->
+                <div class="card position-sticky" style="top: 5rem;">
+                    <!-- card-header: Encabezado de la tarjeta -->
+                    <div class="card-header">
+                        <!-- mb-0: Sin margen inferior -->
+                        <h5 class="mb-0">Acciones</h5>
+                    </div>
+                    <!-- card-body: Cuerpo de la tarjeta -->
+                    <div class="card-body">
+                        <!-- Botón de descargar factura -->
+                        <!-- btn: Estilo de botón de Bootstrap -->
+                        <!-- btn-outline-success: Botón con borde verde (Bootstrap) -->
+                        <!-- w-100: Ancho 100% -->
+                        <!-- mb-2: Margen inferior de 0.5rem -->
+                        <button id="download-invoice-btn" class="btn btn-outline-success w-100 mb-2">
+                            <!-- icon: Clase base de icono -->
+                            <!-- me-2: Margen derecho de 0.5rem -->
+                            <svg class="icon me-2" style="width: 1rem; height: 1rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Descargar Factura
+                        </button>
+                        <!-- Alerta de error al descargar factura (oculta por defecto) -->
+                        <!-- d-none: Oculto por defecto -->
+                        <!-- alert: Estilo de alerta de Bootstrap -->
+                        <!-- alert-danger: Alerta de peligro (roja) -->
+                        <!-- mt-2: Margen superior de 0.5rem -->
+                        <!-- mb-0: Sin margen inferior -->
+                        <div id="invoice-error" class="d-none alert alert-danger mt-2 mb-0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

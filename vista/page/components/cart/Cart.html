@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Agroverde</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vista/css/styles.css">
+</head>
+<body>
+    <div>
+        <!-- ========================================
+             ENCABEZADO DEL CARRITO
+             ======================================== -->
+        <!-- mb-4: Margen inferior de 1.5rem -->
+        <div class="mb-4">
+            <!-- text-success: Texto verde (Bootstrap) -->
+            <h1 class="text-success">Carrito de Compras</h1>
+            <!-- text-muted: Texto gris (Bootstrap) -->
+            <!-- mt-2: Margen superior de 0.5rem -->
+            <p id="cart-count" class="text-muted mt-2"></p>
+        </div>
+        
+        <!-- ========================================
+             ESTADO VACÍO DEL CARRITO
+             Se muestra cuando el carrito está vacío
+             ======================================== -->
+        <!-- d-none: Oculto por defecto (se muestra cuando está vacío) -->
+        <!-- mx-auto: Margen horizontal automático (centrar) -->
+        <div id="cart-empty" class="d-none mx-auto" style="max-width: 42rem;">
+            <!-- card: Tarjeta de Bootstrap -->
+            <div class="card">
+                <!-- card-body: Cuerpo de la tarjeta -->
+                <!-- text-center: Texto centrado -->
+                <!-- py-5: Padding vertical de 3rem -->
+                <div class="card-body text-center py-5">
+                    <!-- Icono de carrito vacío -->
+                    <!-- d-flex: Display flex -->
+                    <!-- justify-content-center: Centrar horizontalmente -->
+                    <!-- mb-4: Margen inferior de 1.5rem -->
+                    <div class="d-flex justify-content-center mb-4">
+                        <!-- bg-light: Fondo gris claro (Bootstrap) -->
+                        <!-- p-4: Padding de 1.5rem -->
+                        <!-- rounded-circle: Bordes redondeados en forma de círculo -->
+                        <div class="bg-light p-4 rounded-circle">
+                            <!-- icon-3xl: Icono 3x grande (48px) -->
+                            <!-- text-muted: Texto gris -->
+                            <svg class="icon-3xl text-muted" style="width: 3rem; height: 3rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <h2>El carrito está vacío</h2>
+                        <!-- text-muted: Texto gris -->
+                        <!-- mt-2: Margen superior de 0.5rem -->
+                        <p class="text-muted mt-2">Agrega productos para comenzar tu compra</p>
+                    </div>
+                    <!-- btn: Estilo de botón de Bootstrap -->
+                    <!-- btn-success: Botón verde -->
+                    <!-- mt-3: Margen superior de 1rem -->
+                    <button onclick="navigateTo('catalog')" class="btn btn-success mt-3">Ver productos</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             CONTENIDO DEL CARRITO
+             Se muestra cuando hay productos en el carrito
+             ======================================== -->
+        <!-- d-none: Oculto por defecto (se muestra cuando hay productos) -->
+        <div id="cart-content" class="d-none">
+            <!-- row: Fila de Bootstrap (sistema de grid) -->
+            <!-- g-3: Gap de 0.75rem entre columnas -->
+            <div class="row g-3">
+                <!-- Columna de productos del carrito -->
+                <!-- col-lg-8: 8 columnas en pantallas grandes (≥1024px) -->
+                <div class="col-lg-8" id="cart-items">
+                    <!-- CART_ITEMS_PLACEHOLDER -->
+                </div>
+                
+                <!-- Columna de resumen de compra -->
+                <!-- col-lg-4: 4 columnas en pantallas grandes (≥1024px) -->
+                <div class="col-lg-4">
+                    <!-- card: Tarjeta de Bootstrap -->
+                    <!-- position-sticky: Posición pegajosa (se mantiene visible al hacer scroll) -->
+                    <div class="card position-sticky" style="top: 5rem;">
+                        <!-- card-body: Cuerpo de la tarjeta -->
+                        <div class="card-body">
+                            <!-- mb-4: Margen inferior de 1.5rem -->
+                            <h3 class="mb-4">Resumen de Compra</h3>
+                            <!-- py-3: Padding vertical de 1rem -->
+                            <!-- border-top: Borde superior -->
+                            <!-- border-bottom: Borde inferior -->
+                            <!-- mb-3: Margen inferior de 1rem -->
+                            <div class="py-3 border-top border-bottom mb-3">
+                                <!-- d-flex: Display flex -->
+                                <!-- justify-content-between: Espacio entre elementos -->
+                                <!-- mb-2: Margen inferior de 0.5rem -->
+                                <div class="d-flex justify-content-between mb-2">
+                                    <!-- text-muted: Texto gris -->
+                                    <span class="text-muted">Subtotal</span>
+                                    <span id="cart-subtotal"></span>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="text-muted">Envío</span>
+                                    <span id="cart-shipping"></span>
+                                </div>
+                                <!-- Mensaje de envío gratis (oculto por defecto) -->
+                                <!-- d-none: Oculto por defecto -->
+                                <!-- mt-2: Margen superior de 0.5rem -->
+                                <div id="cart-free-shipping" class="d-none mt-2">
+                                    <!-- text-success: Texto verde -->
+                                    <!-- mb-0: Sin margen inferior -->
+                                    <!-- small: Texto pequeño (Bootstrap) -->
+                                    <p class="text-success mb-0 small">¡Envío gratis en compras mayores a $100!</p>
+                                </div>
+                            </div>
+                            <!-- Total de la compra -->
+                            <!-- d-flex: Display flex -->
+                            <!-- justify-content-between: Espacio entre elementos -->
+                            <!-- mb-4: Margen inferior de 1.5rem -->
+                            <div class="d-flex justify-content-between mb-4">
+                                <!-- fw-bold: Fuente en negrita -->
+                                <span class="fw-bold">Total</span>
+                                <!-- text-success: Texto verde -->
+                                <!-- fw-bold: Fuente en negrita -->
+                                <!-- fs-5: Tamaño de fuente 5 (Bootstrap) -->
+                                <span class="text-success fw-bold fs-5" id="cart-total"></span>
+                            </div>
+                            <!-- Botón de proceder al pago -->
+                            <!-- btn: Estilo de botón de Bootstrap -->
+                            <!-- btn-success: Botón verde -->
+                            <!-- w-100: Ancho 100% -->
+                            <!-- mb-2: Margen inferior de 0.5rem -->
+                            <button onclick="navigateTo('checkout')" class="btn btn-success w-100 mb-2">
+                                Proceder al pago
+                                <!-- icon: Clase base de icono -->
+                                <!-- ms-2: Margen izquierdo de 0.5rem (Bootstrap) -->
+                                <svg class="icon ms-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </button>
+                            <!-- Botón de continuar comprando -->
+                            <!-- btn-secondary: Botón gris (Bootstrap) -->
+                            <button onclick="navigateTo('catalog')" class="btn btn-secondary w-100">Continuar comprando</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
